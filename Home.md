@@ -1,0 +1,293 @@
+# OpenRTM Lua版
+## 概要
+このページではOpenRTM Lua版について説明します。
+主に以下の3つの特徴があります。
+### 軽量
+ソフトウェア一式で2MB程度と、他のRTミドルウェアの実装に比べて非常に軽量です。
+動作中のメモリ使用量もPython版と比較して小さくなっています。
+
+### 他のソフトウェアへの組み込みが可能
+Luaスクリプティング機能のあるソフトウェアであれば組み込み可能です。
+
+例：
+
+* V-REP
+* BizHawk, https://www.youtube.com/watch?v=5dYfUjRzzQ8
+
+### 高速
+JITコンパイラのLuaJIT利用により、C++に匹敵する速度で動作が可能です。
+
+## ダウンロード
+
+* [OpenRTM Lua 0.1.0](https://doc-04-c8-docs.googleusercontent.com/docs/securesc/k5ahla4m57f0vtsdh5n6jg644ktrnofu/4jifk0e1dl2shhqsbujdjc32h269a46c/1515204000000/01590861608386299467/01590861608386299467/1So8CKFvfHM2dOEOsLggKd6M3V-Rx16E8?h=15054498624746690367&e=download)
+
+## 動作確認
+ダウンロードしたファイルを展開して、バッチファイルを起動するとサンプルコンポーネントが起動します。
+
+* ConsoleIn.bat
+* ConsoleOut.bat
+* SeqIn.bat
+* SeqOut.bat
+* MyServiceConsumer.bat
+* MyServiceProvider.bat
+* ConfigSample.bat
+
+RTSystemEditor、ネームサーバーはOpenRTM-aistのものを使用してください。
+
+* [OpenRTM-aist](http://www.openrtm.org/openrtm/ja/node/6026)
+
+## インストール方法
+Lua for WindowsによりLuaをインストールしてください。
+
+* [Lua for WIndows](https://github.com/rjpcomputing/luaforwindows/releases)
+
+Luaをインストールしたフォルダのluaフォルダに、[OpenRTM Lua版のソースコード](https://github.com/Nobu19800/RTM-Lua/archive/master.zip)のopenrtmフォルダをコピーしてください。
+
+* 例：C:\Program Files (x86)\Lua\5.1\lua\openrtm
+
+
+[LUA-RFC-4122-UUID-Generator](https://github.com/tcjennings/LUA-RFC-4122-UUID-Generator)をダウンロードして、luaフォルダ以下にLUA-RFC-4122-UUID-Generatorという名前のフォルダ名でコピーしてください。
+
+* 例：C:\Program Files (x86)\Lua\5.1\lua\LUA-RFC-4122-UUID-Generator
+
+これで完了です。
+
+## RTC作成方法
+ConsoleIn.luaのサンプルを例に、RTC作成方法を説明します。
+
+### IDLパス指定
+RTC.idl等のIDLファイルが存在するディレクトリのパスを指定する必要があります。
+この部分についてはほかのRTM実装と勝手が違うので注意してください。
+
+`openrtm_idl_path = "../idl"`
+
+### モジュールロード
+以下のようにモジュールのロードを行います。
+
+<pre>
+local Manager = require "openrtm.Manager"
+local Factory = require "openrtm.Factory"
+local Properties = require "openrtm.Properties"
+local RTObject = require "openrtm.RTObject"
+
+local InPort = require "openrtm.InPort"
+local OutPort = require "openrtm.OutPort"
+local CorbaConsumer = require "openrtm.CorbaConsumer"
+local CorbaPort = require "openrtm.CorbaPort"
+</pre>
+
+### RTCの仕様を定義
+以下のようにRTCの仕様を定義したテーブルを作成します。
+
+<pre>
+consolein_spec = {
+  "implementation_id","ConsoleIn",
+  "type_name","ConsoleIn",
+  "description","Console output component",
+  "version","1.0",
+  "vendor","Nobuhiko Miyamoto",
+  "category","example",
+  "activity_type","DataFlowComponent",
+  "max_instance","10",
+  "language","Lua",
+  "lang_type","script"}
+</pre>
+
+### RTCのテーブル作成
+RTCのテーブルを作成する関数を定義します。
+
+<pre>
+ConsoleIn = {}
+ConsoleIn.new = function()
+	local obj = {}
+	setmetatable(obj, {__index=RTObject.new(manager)})
+	function obj:onInitialize()
+	   (省略)
+	end
+	function obj:onExecute(ec_id)
+	   (省略)
+	end
+
+	return obj
+end
+</pre>
+
+### データポート
+アウトポート、インポート、サービスポートをonInitialize関数で追加します。
+
+* アウトポート
+<pre>
+	function obj:onInitialize()
+		self._d_out = {tm={sec=0,nsec=0},data=0}
+		self._outOut = OutPort.new("out",self._d_out,"::RTC::TimedLong")
+		self:addOutPort("out",self._outOut)
+
+		return self._ReturnCode_t.RTC_OK
+	end
+</pre>
+
+* インポート
+<pre>
+	function obj:onInitialize()
+		self._d_in = {tm={sec=0,nsec=0},data=0}
+		self._inIn = InPort.new("in",self._d_in,"::RTC::TimedLong")
+		self:addInPort("in",self._inIn)
+
+		return self._ReturnCode_t.RTC_OK
+	end
+</pre>
+
+`OutPort.new("out",self._d_out,"::RTC::TimedLong")`のように、データ型は文字列で指定する必要があります。
+
+### サービスポート(プロバイダ)
+プロバイダ側のサービスポートを生成するためには、まずプロバイダのテーブルを作成します。
+
+<pre>
+MyServiceSVC_impl = {}
+MyServiceSVC_impl.new = function()
+	local obj = {}
+		(省略)
+	function obj:echo(msg)
+		(省略)
+	end
+	function obj:get_echo_history()
+		(省略)
+	end
+	function obj:set_value(value)
+		(省略)
+	end
+	function obj:get_value()
+		(省略)
+	end
+	function obj:get_value_history()
+		(省略)
+	end
+
+	return obj
+end
+</pre>
+
+onInitialize関数内でポートの生成、登録を行います。
+
+<pre>
+	function obj:onInitialize()
+		self._myServicePort = CorbaPort.new("MyService")
+		self._myservice0 = MyServiceSVC_impl.new()
+		self._myServicePort:registerProvider("myservice0", "MyService", self._myservice0, "../idl/MyService.idl", "IDL:SimpleService/MyService:1.0")
+
+		self:addPort(self._myServicePort)
+
+		return self._ReturnCode_t.RTC_OK
+	end
+</pre>
+
+`self._myServicePort:registerProvider("myservice0", "MyService", self._myservice0, "../idl/MyService.idl", "IDL:SimpleService/MyService:1.0")`のように、IDLファイル名、インターフェース名を文字列で指定する必要があります。
+
+### サービスポート(コンシューマ)
+コンシューマ側のサービスポートを追加するには、以下のようにonInitialize関数内でポートの生成、追加を行います。
+`self._myServicePort:registerConsumer("myservice0", "MyService", self._myservice0, "../idl/MyService.idl")`のようにIDLファイル名を文字列で指定する必要があります。
+
+<pre>
+	function obj:onInitialize()
+		self._myServicePort = CorbaPort.new("MyService")
+		self._myservice0 = CorbaConsumer.new("IDL:SimpleService/MyService:1.0")
+		self._myServicePort:registerConsumer("myservice0", "MyService", self._myservice0, "../idl/MyService.idl")
+		self:addPort(self._myServicePort)
+
+		return self._ReturnCode_t.RTC_OK
+	end
+</pre>
+
+オペレーションを呼び出す場合は、CorbaConsumerの_ptr関数でオブジェクトリファレンスを取得して関数を呼び出します。
+
+<pre>
+self._myservice0:_ptr():set_value(val)
+</pre>
+
+### コンフィギュレーションパラメータ設定
+コンフィグレーションパラメータの設定には、まずRTCの仕様にコンフィグレーションパラメータを追加します。
+
+<pre>
+configsample_spec = {
+  (省略)
+  "conf.default.int_param0", "0",
+  "conf.default.int_param1", "1",
+  "conf.default.double_param0", "0.11",
+  "conf.default.double_param1", "9.9",
+  "conf.default.str_param0", "hoge",
+  "conf.default.str_param1", "dara",
+  "conf.default.vector_param0", "0.0,1.0,2.0,3.0,4.0"}
+</pre>
+
+onInitialize関数で変数をバインドします。
+値は`_value`というキーに格納されます。
+
+<pre>
+	function obj:onInitialize()
+		self._int_param0 = {_value=0}
+		(省略)
+
+
+		self:bindParameter("int_param0", self._int_param0, "0")
+		(書略)
+		return self._ReturnCode_t.RTC_OK
+	end
+</pre>
+
+
+### コールバック定義
+onExecuteコールバックなどを定義する場合についても、関数を定義して処理を記述します。
+
+<pre>
+	function obj:onExecute(ec_id)
+		io.write("Please input number: ")
+		local data = tonumber(io.read())
+		self._d_out.data = data
+		OutPort.setTimestamp(self._d_out)
+		self._outOut:write()
+		return self._ReturnCode_t.RTC_OK
+	end
+</pre>
+
+
+
+### RTC起動の関数定義
+
+
+以下のようにRTCの登録、生成関数を定義します。
+
+<pre>
+ConsoleInInit = function(manager)
+	local prof = Properties.new({defaults_str=consolein_spec})
+	manager:registerFactory(prof, ConsoleIn.new, Factory.Delete)
+end
+
+function MyModuleInit(manager)
+	ConsoleInInit(manager)
+	local comp = manager:createComponent("ConsoleIn")
+end
+</pre>
+
+### マネージャ起動
+以下のようにRTC生成関数を設定してマネージャを起動します。
+
+<pre>
+manager = Manager
+manager:init({})
+manager:setModuleInitProc(MyModuleInit)
+manager:activateManager()
+manager:runManager()
+</pre>
+
+
+## ライセンス
+MITライセンス
+
+## 依存ライブラリ
+
+* [Lua-5.1](https://www.lua.org/)
+* [oil-0.4](https://webserver2.tecgraf.puc-rio.br/~maia/oil/index.html)
+* [LuaIDL](https://github.com/LuaDist/luaidl)
+* [loop](https://github.com/LuaDist/loop)
+* [LuaSocket](https://github.com/diegonehab/luasocket)
+* [LUA-RFC-4122-UUID-Generator](https://github.com/tcjennings/LUA-RFC-4122-UUID-Generator)
