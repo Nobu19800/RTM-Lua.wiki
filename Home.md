@@ -19,7 +19,7 @@ JITコンパイラのLuaJIT利用により、C++に匹敵する速度で動作�
 
 ## ダウンロード
 
-* [OpenRTM Lua 0.1.0](https://doc-04-c8-docs.googleusercontent.com/docs/securesc/k5ahla4m57f0vtsdh5n6jg644ktrnofu/1t8kb7s5f8psdea3ckblrkclikvhp25c/1515276000000/01590861608386299467/01590861608386299467/1So8CKFvfHM2dOEOsLggKd6M3V-Rx16E8?e=download&h=15054498624746690367&nonce=1426vd18d2pg4&user=01590861608386299467&hash=8n13m317kjl5087haqd4qmtt9226apsi)
+* [OpenRTM Lua 0.1.0](https://drive.google.com/a/nobu777.net/uc?authuser=0&id=1So8CKFvfHM2dOEOsLggKd6M3V-Rx16E8&export=download)
 
 ## 動作確認
 ダウンロードしたファイルを展開して、バッチファイルを起動するとサンプルコンポーネントが起動します。
