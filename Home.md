@@ -292,7 +292,7 @@ MITライセンス
 * [LuaSocket](https://github.com/diegonehab/luasocket)
 * [LUA-RFC-4122-UUID-Generator](https://github.com/tcjennings/LUA-RFC-4122-UUID-Generator)
 
-## 他のRTM実装と通信する場合について
+## 他のRTM実装とデータポート通信する場合について
 OpenRTM-aist 1.0系付属のDataPort.idlはoilでは読み込めないため、OpenRTM-aist 2.0付属のDataPort.idlが必要になります。
 現状、OpenRTM-aist 1.2以前、およびOpenRTM.NETと通信する手段はありませんが、開発中のOpenRTM-aist 2.0とは通信できます。
 
