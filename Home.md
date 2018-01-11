@@ -286,14 +286,14 @@ MITライセンス
 ## 依存ライブラリ
 
 * [Lua-5.1](https://www.lua.org/)
-* [oil-0.4](https://webserver2.tecgraf.puc-rio.br/~maia/oil/index.html)
+* [OiL-0.4](https://webserver2.tecgraf.puc-rio.br/~maia/oil/index.html)
 * [LuaIDL](https://github.com/LuaDist/luaidl)
 * [loop](https://github.com/LuaDist/loop)
 * [LuaSocket](https://github.com/diegonehab/luasocket)
 * [LUA-RFC-4122-UUID-Generator](https://github.com/tcjennings/LUA-RFC-4122-UUID-Generator)
 
 ## 他のRTM実装とデータポート通信する場合について
-OpenRTM-aist 1.0系付属のDataPort.idlはoilでは読み込めないため、OpenRTM-aist 2.0付属のDataPort.idlが必要になります。
+OpenRTM-aist 1.0系付属のDataPort.idlはOiLでは読み込めないため、OpenRTM-aist 2.0付属のDataPort.idlが必要になります。
 現状、OpenRTM-aist 1.2以前、およびOpenRTM.NETと通信する手段はありませんが、開発中のOpenRTM-aist 2.0とは通信できます。
 
 Python版のOpenRTM-aist 2.0(開発中)のインストール方法を説明します。
@@ -319,10 +319,10 @@ Luaはマルチスレッドで動作させることができません。
 ConsoleIn.luaのサンプルを試してみたら分かりますが、標準入力等で動作を止めてしまうと、ほかの処理も実行されず完全に停止します。
 このためRTSystemEditorからの操作もできません。
 
-### oilのバージョン
-oilの最新版は2017年9月にリリースされた0.7.0なので、0.4はかなり古いです。最新版ではSSLの通信もできるらしいです。
+### OiLのバージョン
+OiLの最新版は2017年9月にリリースされた0.7.0なので、0.4はかなり古いです。最新版ではSSLの通信もできるらしいです。
 ただLua for Windowsでインストールするのが簡単なので、0.4でとりあえず実装はしてあります。
-Lua自体も5.1.5は古いので、5.2系には移行したいと思います。oilの0.7系への対応もそのうちやります。
+Lua自体も5.1.5は古いので、5.2系には移行したいと思います。OiLの0.7系への対応もそのうちやります。
 
 ## 次期リリースでの追加、修正項目
 ### 0.2.0(3月予定)
@@ -343,6 +343,8 @@ step実行の場合は必ずトリガー駆動の実行コンテキストを利�
 現状では未実装のため実装する。
 ファイル出力のみ。
 
+* OiL 0.5への対応
+OiLのバージョンで場合分けする。
 
 ### 0.3.0(8月予定)
 * コンポーネントの動的ロード
@@ -351,7 +353,7 @@ step実行の場合は必ずトリガー駆動の実行コンテキストを利�
 * コンポーネント操作関数
 
 現状では未実装のため実装する。
-* oil 0.7への対応
+* OiL 0.7への対応
 * Lua 5.2への対応
 * LuaJitの環境整備
 
@@ -361,7 +363,7 @@ step実行の場合は必ずトリガー駆動の実行コンテキストを利�
 独自のコードを追加する予定。
 * SSLによる通信機能
 
-oil 0.7のみサポートする。
+OiL 0.7のみサポートする。
 * SDOサービス実装
 * リスナの実装
 * マネージャのマスター・スレーブ機能など
