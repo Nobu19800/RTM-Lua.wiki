@@ -330,6 +330,7 @@ Lua自体も5.1.5は古いので、5.2系には移行したいと思います。
 
 現状では未実装のため実装する。
 * SimulatorExecutionContextの実装
+* OpenHRPExecutionContextの実装
 
 トリガー駆動の実行コンテキストを実装する。
 * ステップ実行の実装
@@ -390,7 +391,6 @@ Luaにはマルチスレッドがないため、実装しても意味があり�
 * ComponentObserverの実装
 * FluentBitのロガー機能
 * ExtTrigExecutionContextの実装
-* OpenHRPExecutionContextの実装
 * コネクタのタイムスタンプ機能
 * トピックベースのポート接続機能
 
