@@ -98,7 +98,7 @@ RTCのテーブルを作成する関数を定義します。
 
 <pre>
 ConsoleIn = {}
-ConsoleIn.new = function()
+ConsoleIn.new = function(manager)
 	local obj = {}
 	setmetatable(obj, {__index=RTObject.new(manager)})
 	function obj:onInitialize()
