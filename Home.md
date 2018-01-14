@@ -92,7 +92,7 @@ local consolein_spec = {
   "type_name","ConsoleIn",
   "description","Console output component",
   "version","1.0",
-  "vendor","Nobuhiko Miyamoto",
+  "vendor","Vender Name",
   "category","example",
   "activity_type","DataFlowComponent",
   "max_instance","10",
