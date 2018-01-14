@@ -18,7 +18,7 @@ Luaスクリプティング機能のあるソフトウェアであれば組み�
 JITコンパイラのLuaJIT利用により、C++に匹敵する速度で動作が可能です。
 
 ## ダウンロード
-
+* [OpenRTM Lua 0.1.1](https://drive.google.com/a/nobu777.net/uc?authuser=0&id=1GifXYwg9fkym20ijqrYwdqPaY4Spqb--&export=download)
 * [OpenRTM Lua 0.1.0](https://drive.google.com/a/nobu777.net/uc?authuser=0&id=1So8CKFvfHM2dOEOsLggKd6M3V-Rx16E8&export=download)
 
 ## 動作確認
@@ -80,7 +80,7 @@ local CorbaPort = require "openrtm.CorbaPort"
 以下のようにRTCの仕様を定義したテーブルを作成します。
 
 <pre>
-consolein_spec = {
+local consolein_spec = {
   "implementation_id","ConsoleIn",
   "type_name","ConsoleIn",
   "description","Console output component",
@@ -97,7 +97,7 @@ consolein_spec = {
 RTCのテーブルを作成する関数を定義します。
 
 <pre>
-ConsoleIn = {}
+local ConsoleIn = {}
 ConsoleIn.new = function(manager)
 	local obj = {}
 	setmetatable(obj, {__index=RTObject.new(manager)})
@@ -143,7 +143,7 @@ end
 プロバイダ側のサービスポートを生成するためには、まずプロバイダのテーブルを作成します。
 
 <pre>
-MyServiceSVC_impl = {}
+local MyServiceSVC_impl = {}
 MyServiceSVC_impl.new = function()
 	local obj = {}
 		(省略)
@@ -208,7 +208,7 @@ self._myservice0:_ptr():set_value(val)
 コンフィグレーションパラメータの設定には、まずRTCの仕様にコンフィグレーションパラメータを追加します。
 
 <pre>
-configsample_spec = {
+local configsample_spec = {
   (省略)
   "conf.default.int_param0", "0",
   "conf.default.int_param1", "1",
@@ -257,7 +257,7 @@ onExecuteコールバックなどを定義する場合についても、関数�
 以下のようにRTCの登録、生成関数を定義します。
 
 <pre>
-ConsoleInInit = function(manager)
+local ConsoleInInit = function(manager)
 	local prof = Properties.new({defaults_str=consolein_spec})
 	manager:registerFactory(prof, ConsoleIn.new, Factory.Delete)
 end
@@ -272,7 +272,7 @@ end
 以下のようにRTC生成関数を設定してマネージャを起動します。
 
 <pre>
-manager = Manager
+local manager = Manager
 manager:init({})
 manager:setModuleInitProc(MyModuleInit)
 manager:activateManager()
