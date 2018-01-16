@@ -23,6 +23,7 @@ Luaスクリプティング機能のあるソフトウェアであれば組み�
 * Laputan Blueprints, https://www.youtube.com/watch?v=FS52TlHDKiU
 * AviUtl
 * NScripter2
+* LÖVE
 
 ### 高速
 JITコンパイラのLuaJIT利用により、C++に匹敵する速度で動作が可能です。
