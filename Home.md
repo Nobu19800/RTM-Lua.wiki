@@ -18,8 +18,10 @@ Luaスクリプティング機能のあるソフトウェアであれば組み�
 
 例：
 
-* V-REP
+* V-REP, https://www.youtube.com/watch?v=EaQ2oOxfhSY
 * BizHawk, https://www.youtube.com/watch?v=5dYfUjRzzQ8
+* Laputan Blueprints, https://www.youtube.com/watch?v=FS52TlHDKiU
+* AviUtl
 
 ### 高速
 JITコンパイラのLuaJIT利用により、C++に匹敵する速度で動作が可能です。
