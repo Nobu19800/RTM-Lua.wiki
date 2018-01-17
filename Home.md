@@ -16,6 +16,8 @@ C++(2.1MB)>>>Lua(12.5MB)>Python(15.3MB)>>Java(22.0MB)
 ### 他のソフトウェアへの組み込みが可能
 Luaスクリプティング機能のあるソフトウェアであれば組み込み可能です。
 
+以下は手元で動作確認したソフトウェアです。AviUtlやNScripter2上でもRTCを起動できますが、実用性は皆無です。
+
 例：
 
 * V-REP, https://www.youtube.com/watch?v=EaQ2oOxfhSY
