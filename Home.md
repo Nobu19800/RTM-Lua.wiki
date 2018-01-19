@@ -81,7 +81,7 @@ RTSystemEditor、ネームサーバーはOpenRTM-aistのものを使用してく
 ## インストール方法
 Lua for WindowsによりLuaをインストールしてください。
 
-* [Lua for WIndows](https://github.com/rjpcomputing/luaforwindows/releases)
+* [Lua for Windows](https://github.com/rjpcomputing/luaforwindows/releases)
 
 Luaをインストールしたフォルダのluaフォルダに、[OpenRTM Lua版のソースコード](https://github.com/Nobu19800/RTM-Lua/archive/master.zip)のopenrtmフォルダをコピーしてください。
 
