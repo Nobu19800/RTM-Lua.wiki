@@ -1,7 +1,30 @@
 # OpenRTM Lua版
 ## 概要
 このページではOpenRTM Lua版について説明します。
-主に以下の3つの特徴があります。
+
+### RTミドルウェアとは？
+[RTミドルウェア(RTM)](http://www.openrtm.org/openrtm/ja)はソフトウェアモジュールを組み合わせてロボットシステムを構築するための標準規格です。
+ソフトウェアモジュールを**RTコンポーネント(RTC)**、ロボットシステムを**RTシステム**と呼びます。
+既存のRTミドルウェアの実装として以下のようなものがあります。
+
+
+|名称|製作元|言語|OS|コメント|
+|:---|:---|:---|:---|:---|
+|[OpenRTM-aist](http://www.openrtm.org/openrtm/ja)|産総研|C++、Java、Python|Windows、Linux、VxWorks。Macは公式ではサポートしていない。|もっとも使われているRTM実装(広く使われているとは言っていない)。|
+|[OpenRTM.NET](http://www.sec.co.jp/robot/openrtmnet/introduction.html)|SEC|.NET系(C#、Visual Basic.NET等)|Windows|.NET版RTミドルウェア。最近はあまり使っていない。|
+|[RTM on Android](http://www.sec.co.jp/robot/rtm_on_android/introduction.html)|SEC|Java|Android|Android版RTミドルウェア|
+|HRTM|本田R&D|C++||FSM4RTCのサポート等|
+|OpenRTM-erlang|産総研|Erlang||Erlang自体使ったことが無いのでよく分かりません。|
+|OPRoS|ETRI|||よく知りません|
+|GostaiRTC|GOSTAI、THALES|C++||よく知りません|
+
+
+### OpenRTM Lua版の特徴
+
+OpenRTM Lua版を使用することにより、既存のアプリケーション上でRTCを起動してC++やPythonのRTCと接続したり、Luaのライブラリを活用したRTCを作成するという事ができます。
+
+
+OpenRTM Lua版には以下の3つの特徴があります。
 ### 軽量
 ソフトウェア一式で2MB程度と、他のRTミドルウェアの実装に比べて非常に軽量です。
 
