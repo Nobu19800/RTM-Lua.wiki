@@ -10,10 +10,10 @@
 
 |名称|製作元|言語|OS|コメント|
 |:---|:---|:---|:---|:---|
-|[OpenRTM-aist](http://www.openrtm.org/openrtm/ja)|産総研|C++、Java、Python|Windows、Linux、VxWorks。Macは公式ではサポートしていない。|もっとも使われているRTM実装(広く使われているとは言っていない)。|
-|[OpenRTM.NET](http://www.sec.co.jp/robot/openrtmnet/introduction.html)|SEC|.NET系(C#、Visual Basic.NET等)|Windows|.NET版RTミドルウェア。最近はあまり使っていない。|
-|[RTM on Android](http://www.sec.co.jp/robot/rtm_on_android/introduction.html)|SEC|Java|Android|Android版RTミドルウェア|
-|HRTM|本田R&D|C++||FSM4RTCのサポート等|
+|[OpenRTM-aist](http://www.openrtm.org/openrtm/ja)|産総研|C++、Java、Python|Windows、Linux、VxWorks、QNX。Macは公式ではサポートしていない。|もっとも使われているRTM実装(広く使われているとは言っていない)。OpenRTM-aistにはキラーアプリケーションと呼べるものが何もないため今一つ流行っていない。|
+|[OpenRTM.NET](http://www.sec.co.jp/robot/openrtmnet/introduction.html)|SEC|.NET系(C#、Visual Basic.NET等)|Windows|.NET版RTミドルウェア。更新の頻度が少なく、最近はあまり使っていない。|
+|[RTM on Android](http://www.sec.co.jp/robot/rtm_on_android/introduction.html)|SEC|Java|Android|Android版RTミドルウェア。使っていない。|
+|HRTM|本田R&D|C++||FSM4RTCのサポート等。オープンソースではないため外部では使われていない。|
 |OpenRTM-erlang|産総研|Erlang||Erlang自体使ったことが無いのでよく分かりません。|
 |OPRoS|ETRI|||よく知りません|
 |GostaiRTC|GOSTAI、THALES|C++||よく知りません|
