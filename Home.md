@@ -59,6 +59,16 @@ AviUtlやNScripter2上でもRTCを起動できますが、実用性は皆無で�
 #### 高速
 JITコンパイラのLuaJIT利用により、C++に匹敵する速度で動作が可能です。
 
+### OpenRTM Lua版を使う事による、RTMユーザーにとってのメリット
+既存のRTMに対応していないアプリケーションをRTC化することにより、様々なRTシステムが開発可能になります。
+
+またPythonでは処理が遅い、メモリ使用量が大きい部分をLuaJITで動作するRTCで実装することで、スクリプト言語による効率的な開発と高速な処理を両立させることが可能です。
+
+### OpenRTM Lua版を使う事による、非RTMユーザーにとってのメリット
+Luaスクリプト機能をサポートしているアプリケーションを様々なデバイス、あるいは他のアプリケーションと接続可能にします。
+例えばLaputan Blueprints上の車、飛行機等をLEGO Mindstorms EV3のデバイスで操作するということができます。
+
+
 ## ダウンロード
 * [OpenRTM Lua 0.1.1](https://drive.google.com/a/nobu777.net/uc?authuser=0&id=1GifXYwg9fkym20ijqrYwdqPaY4Spqb--&export=download)
 * [OpenRTM Lua 0.1.0](https://drive.google.com/a/nobu777.net/uc?authuser=0&id=1So8CKFvfHM2dOEOsLggKd6M3V-Rx16E8&export=download)
