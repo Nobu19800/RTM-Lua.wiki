@@ -7,9 +7,18 @@ $ sudo apt-get install luarocks
 
 
 LuaSocket、LOOP、OiLをインストールしてください。
+OiLのインストールだけでほかは自動的にインストールされるかもしれません。
 
 <pre>
 $ sudo luarocks install luasocket
 $ sudo luarocks install loop
 $ sudo luarocks install oil
+</pre>
+
+OpenRTM Lua版のインストールスクリプトを実行してください。
+
+<pre>
+$ git clone https://github.com/Nobu19800/RTM-Lua.git
+$ cd RTM-Lua
+$ sudo sh install.sh
 </pre>
