@@ -13,7 +13,7 @@
 |[OpenRTM-aist](http://www.openrtm.org/openrtm/ja)|産総研|C++、Java、Python|Windows、Linux、VxWorks、QNX。Macは公式ではサポートしていない。|もっとも使われているRTM実装(広く使われているとは言っていない)。OpenRTM-aistにはキラーアプリケーションと呼べるものが何もないため今一つ流行っていない。|
 |[OpenRTM.NET](http://www.sec.co.jp/robot/openrtmnet/introduction.html)|SEC|.NET系(C#、Visual Basic.NET等)|Windows|.NET版RTミドルウェア。更新の頻度が少なく、最近はあまり使っていない。|
 |[RTM on Android](http://www.sec.co.jp/robot/rtm_on_android/introduction.html)|SEC|Java|Android|Android版RTミドルウェア。使っていない。|
-|HRTM|本田R&D|C++||FSM4RTCのサポート等。オープンソースではないため外部では使われていない。|
+|HRTM|本田R&D|C++|Windows、Ubuntu、VxWorks|FSM4RTCのサポート等。オープンソースではないため外部では使われていない。|
 |OpenRTM-erlang|産総研|Erlang||Erlang自体使ったことが無いのでよく分かりません。|
 |OPRoS|ETRI|||よく知りません|
 |GostaiRTC|GOSTAI、THALES|C++||よく知りません|
@@ -391,7 +391,6 @@ Lua自体も5.1.5は古いので、5.2系には移行したいと思います。
 * コマンドライン引数の処理(0.1.1で実装済み)
 
 現状では未実装のため実装する。
-* SimulatorExecutionContextの実装
 * OpenHRPExecutionContextの実装(0.1.1で実装済み)
 
 トリガー駆動の実行コンテキストを実装する。
@@ -453,6 +452,7 @@ OiL 0.7のみサポートする。
 * ノード、ネームサーバーの名前付けポリシー拡張
 * データポートのダイレクト接続機能
 * 複合コンポーネント
+* SimulatorExecutionContextの実装
 
 現状では未実装のため実装する。
 * マニュアルの整備
