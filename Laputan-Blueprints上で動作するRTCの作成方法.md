@@ -1,4 +1,3 @@
-# Laputan Blueprints上で動作するRTCの作成方法
 ## Laputan Blueprintsの入手
 以下からLaputan Blueprintsを入手してください。
 
@@ -82,4 +81,7 @@ Laputan Blueprintsのサンプル`car.lbd`を編集します。
 
 ## 動作確認
 ### RTC起動
+
+![openrtmlua370](https://user-images.githubusercontent.com/6216077/37711256-7b70a36a-2d53-11e8-8780-568e7266ae59.png)
+
 ### RTSystem作成
