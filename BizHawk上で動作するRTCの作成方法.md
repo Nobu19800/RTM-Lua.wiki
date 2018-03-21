@@ -17,8 +17,12 @@ OpenRTM Lua版からBizHawkにファイルをコピーします。
 
 `openrtm-lua-x.y.z(x86)\lua\`以下のファイルを全て`BizHawk-1.12.2\Lua\`以下にコピーしてください。
 
+![openrtmlua220](https://user-images.githubusercontent.com/6216077/37710270-7aa40934-2d50-11e8-9f3c-0c654bc6bab6.png)
+
 
 次に`openrtm-lua-x.y.z(x86)\clibs\`以下のファイルを全て`BizHawk-1.12.2\`以下にコピーしてください。
+
+![openrtmlua230](https://user-images.githubusercontent.com/6216077/37710277-7d9883ae-2d50-11e8-953e-b110d209d5a4.png)
 
 
 ## RTC作成
@@ -39,6 +43,9 @@ RTC BuilderによるRTCの基本的な作成手順は以下のページを参考
 |---|---|---|---|
 
 
+![openrtmlua240](https://user-images.githubusercontent.com/6216077/37710279-80d5d2ec-2d50-11e8-9fd7-e35613d4081e.png)
+
+
 ## ROMの入手
 BizHawkで動作可能なROMイメージを入手してください。
 市販のゲームソフトのROMイメージのダウンロードは違法のため、以下のようなフリーのROMイメージを入手してください。
@@ -49,5 +56,14 @@ BizHawkで動作可能なROMイメージを入手してください。
 ### BizHawkの起動
 `EmuHawk.exe`をダブルクリックして実行してください。
 
+![openrtmlua70](https://user-images.githubusercontent.com/6216077/37710168-2e32b99c-2d50-11e8-9a67-2a6d3af88d08.png)
+![openrtmlua90](https://user-images.githubusercontent.com/6216077/37710175-30e36b32-2d50-11e8-9dfc-8d26ec9e6102.png)
+
+
 ### RTC起動
+![openrtmlua80](https://user-images.githubusercontent.com/6216077/37710172-2fb1a936-2d50-11e8-9c54-7d61c6ea57d0.png)
+![openrtmlua100](https://user-images.githubusercontent.com/6216077/37710200-476d6538-2d50-11e8-8584-b5a318a818b3.png)
+
 ### RTSystem作成
+
+![openrtmlua90](https://user-images.githubusercontent.com/6216077/37710175-30e36b32-2d50-11e8-9dfc-8d26ec9e6102.png)
