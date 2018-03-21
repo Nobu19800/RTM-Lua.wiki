@@ -1,4 +1,3 @@
-# RTC作成手順
 ## ひな型の作成
 ### RTC Builderの起動
 ![openrtp_lua1-1](https://user-images.githubusercontent.com/6216077/37707312-152fd43e-2d46-11e8-8150-8d1be7bc99bd.png)
