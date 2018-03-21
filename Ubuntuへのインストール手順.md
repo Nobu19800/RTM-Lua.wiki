@@ -13,6 +13,7 @@ OiLのインストールだけでほかは自動的にインストールされ�
 $ sudo luarocks install luasocket
 $ sudo luarocks install loop
 $ sudo luarocks install oil
+$ sudo luarocks install lualogging
 </pre>
 
 OpenRTM Lua版のインストールスクリプトを実行してください。
