@@ -32,18 +32,22 @@ RTC BuilderによるRTCの基本的な作成手順は以下のページを参考
 上のページの作成手順に従って、以下の仕様のRTCを作成してください。
 
 ### 基本プロファイル
-|パラメータ名|設定値|
+|||
 |---|---|
-
+|モジュール名|BizHawkSample|
 
 
 ### インポート
-|パラメータ名|設定値|
-|---|---|---|---|
+|||
+|---|---|
+|ポート名|in|
+|データ型|RTC::TimedFloatSeq|
 
 
 ![openrtmlua240](https://user-images.githubusercontent.com/6216077/37710279-80d5d2ec-2d50-11e8-9fd7-e35613d4081e.png)
 
+
+### ファイル編集
 
 ## ROMの入手
 BizHawkで動作可能なROMイメージを入手してください。
@@ -56,13 +60,23 @@ BizHawkで動作可能なROMイメージを入手してください。
 `EmuHawk.exe`をダブルクリックして実行してください。
 
 ![openrtmlua70](https://user-images.githubusercontent.com/6216077/37710168-2e32b99c-2d50-11e8-9a67-2a6d3af88d08.png)
+
+`Emulation`->`Pause`をクリックしてゲームを一時停止してください。
+
 ![openrtmlua90](https://user-images.githubusercontent.com/6216077/37710175-30e36b32-2d50-11e8-9dfc-8d26ec9e6102.png)
 
 
 ### RTC起動
+`Tools`->`Lua Console`をクリックしてLua Consoleウインドウを表示してください。
+
 ![openrtmlua80](https://user-images.githubusercontent.com/6216077/37710172-2fb1a936-2d50-11e8-9c54-7d61c6ea57d0.png)
+
+`Open Script`ボタンをクリックしてファイルを開いてください。
+
 ![openrtmlua100](https://user-images.githubusercontent.com/6216077/37710200-476d6538-2d50-11e8-8584-b5a318a818b3.png)
 
 ### RTSystem作成
+
+`Emulation`->`Pause`をクリックするとゲームを再開します。
 
 ![openrtmlua90](https://user-images.githubusercontent.com/6216077/37710175-30e36b32-2d50-11e8-9dfc-8d26ec9e6102.png)
