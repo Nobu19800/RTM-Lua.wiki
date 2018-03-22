@@ -28,7 +28,7 @@ Welcomeページが開きますが、×を押して消してください。
 
 #### 基本情報の設定
 RTCの情報を入力します。
-基本タブを開いている場合は、モジュール名、バージョン、カテゴリ名等の基本情報を入力することができます。
+`基本`タブを開いている場合は、モジュール名、バージョン、カテゴリ名等の基本情報を入力することができます。
 ここでは`モジュール名`に`test_lua`と設定します。
 
 ![openrtp_lua7-1](https://user-images.githubusercontent.com/6216077/37707334-23ad57de-2d46-11e8-8231-d3cdbe4693e7.png)
@@ -67,7 +67,7 @@ RTCは生成状態、**非アクティブ状態**、**アクティブ状態**、
 |onShutdown|ExecutionContextが実行を停止するとき1度だけ呼ばれる|
 
 
-アクティビティタブを開いてください。
+`アクティビティ`タブを開いてください。
 今回はonExecuteコールバックのみを有効にします。
 onExecuteをクリック後、下のON・OFFボタンをONに設定してください。
 
@@ -82,7 +82,7 @@ onExecuteをクリック後、下のON・OFFボタンをONに設定してくだ�
 ![rtse_lua2](https://user-images.githubusercontent.com/6216077/37749380-05806f3c-2dcb-11e8-87d0-c1a9f3baa13f.png)
 
 今回はTimedLong型のデータをやり取りするInPort、OutPortを追加します。
-データポートタブを開いてください。
+`データポート`タブを開いてください。
 以下の`Addボタン`を押すとポートを追加できます。
 
 ![openrtp_lua10-1](https://user-images.githubusercontent.com/6216077/37707345-29a9997c-2d46-11e8-806c-8f35e1a962be.png)
@@ -112,21 +112,76 @@ onExecuteをクリック後、下のON・OFFボタンをONに設定してくだ�
 TimedLong型はタイムスタンプ付きのLong型データを格納できます。
 
 
+#### 言語の設定
+`言語・環境`タブを開いて言語にLuaを選択してください。
 ![openrtp_lua11-1](https://user-images.githubusercontent.com/6216077/37707348-2d0a0296-2d46-11e8-9570-41eda10ec03c.png)
+
+#### コード生成
+最後に`基本`タブに戻ってコード生成ボタンを押すとコードを生成します。
+
 ![openrtp_lua12-1](https://user-images.githubusercontent.com/6216077/37707350-2fdf5a0c-2d46-11e8-945b-b017526added.png)
 
+
+この時、コードはワークスペースに設定したフォルダ内(`workspace\test_lua\`)に生成されます。
+
 ## ソースコード編集
+Luaソースコードを編集して処理を記述します。
+test_lua.luaをSciTE等のエディタで開いてください。
+
 ![openrtp_lua13-1](https://user-images.githubusercontent.com/6216077/37707356-348067a4-2d46-11e8-8f13-fbb217106fb7.png)
+
+
+test_lua.luaのnew関数内に以下の変数が定義されています。
+
+|obj._d_out|OutPort出力データを格納する変数|
+|obj._d_in|InPort入力データを格納する変数|
+|obj._outOut|OutPortオブジェクト|
+|obj._inIn|InPortオブジェクト|
+
 ![openrtp_lua14-1](https://user-images.githubusercontent.com/6216077/37707362-37cb57fc-2d46-11e8-9858-63dcc20db600.png)
+
+これらの変数はデータの入出力を行う際に使用するため覚えておいてください。
+
+`onExecute`関数に処理を記述します。
+`onExecute`関数はアクティブ状態の時に周期的に実行される関数です。
+
 ![openrtp_lua15-1](https://user-images.githubusercontent.com/6216077/37707369-3a97d780-2d46-11e8-90de-d8fe7062cd4b.png)
 
 
+
 ## 動作確認
-### RTC起動
-### RTSystem作成
+### RT System Editor起動
+RT System Editorを起動します。
+パースペクティブを開くウィンドウから`RT System Editor`をダブルクリックするとRT System Editorが起動します。
 ![openrtp_lua16-1](https://user-images.githubusercontent.com/6216077/37707376-3db70184-2d46-11e8-837a-9bd5c08a91dc.png)
+
+### ネームサービス起動
+まずはネームサービスを起動してください。
+ネームサービスは名前でオブジェクトを管理するためのサービスであり、RTCを名前でネームサービスに登録することができます。
+ネームサービス起動ボタンで起動できます。
+ネームサービスが起動したら、ネームサービスビューに`localhost`と表示されます。
+
 ![openrtp_lua18-1](https://user-images.githubusercontent.com/6216077/37707382-42d8f60e-2d46-11e8-853e-10969208041c.png)
 
 
-#### RT System Editor起動
-#### ポート接続、アクティブ化 
+### System Diagram表示
+System Diagramを表示してください。
+System Diagram上でRTSystemを作成します。
+
+![rtm_lua10](https://user-images.githubusercontent.com/6216077/37753420-282a1640-2de0-11e8-9b88-6ca17f51a42b.png)
+
+
+### RTC起動
+#### test_luaの起動
+先ほど作成したテスト用コンポーネントtest_lua.luaをダブルクリックして起動します。
+
+#### サンプルコンポーネントの起動
+サンプルコンポーネントの`ConsoleIn`、`ConsoleOut`を起動します。
+以下からOpenRTM Lua版のファイル一式を入手して、**ConsoleIn.bat**、**ConsoleOut.bat**をダブルクリックすると起動します。
+
+* [ダウンロード](ダウンロード)
+
+既にダウンロード済みの場合は、そちらで起動しても問題ありません。
+
+#### ポート接続、アクティブ化
+
