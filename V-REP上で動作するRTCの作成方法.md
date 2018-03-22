@@ -51,9 +51,9 @@ RTC BuilderによるRTCの基本的な作成手順は以下のページを参考
 
 ## 動作確認
 ### ロボット配置
-`robots`->`mobile`->``をドラックアンドドロップして配置します。
+`robots`->`mobile`->`Robotnik_Summit_XL140701.ttm`をドラックアンドドロップして配置します。
 ![openrtmlua380](https://user-images.githubusercontent.com/6216077/37711260-7f81a71a-2d53-11e8-8af2-60da43c26fe0.png)
-``のツリーから``の名前の右にあるアイコンをクリックするとLuaスクリプトの編集ウインドウが起動します。
+`new scene(scene1)`のツリーから`Robotnik_Summit_XL`の名前の右にあるアイコンをクリックするとLuaスクリプトの編集ウインドウが起動します。
 ![openrtmlua390](https://user-images.githubusercontent.com/6216077/37711268-858b96ac-2d53-11e8-86e6-6f98ca931ed9.png)
 その上に先ほど作成した`VREPSample.lua`のソースコードを全て上書きしてください。
 ![openrtmlua420](https://user-images.githubusercontent.com/6216077/37711275-8b10246c-2d53-11e8-940d-0753acb63c8c.png)
