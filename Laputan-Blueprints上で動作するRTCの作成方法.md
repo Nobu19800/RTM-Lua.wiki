@@ -1,3 +1,8 @@
+## 概要
+このページでは物理シミュレータLaputan Blueprints上で動作する上で動作するRTCを作成して、以下のようにPython版サンプルコンポーネントのジョイスティックコンポーネントと接続して車体を操作するシステムの作成を行います。
+
+* https://www.youtube.com/watch?v=FS52TlHDKiU
+
 ## Laputan Blueprintsの入手
 以下からLaputan Blueprintsを入手してください。
 
@@ -50,29 +55,37 @@ RTC BuilderによるRTCの基本的な作成手順は以下のページを参考
 上のページの作成手順に従って、以下の仕様のRTCを作成してください。
 
 ### 基本プロファイル
-|パラメータ名|設定値|
+|||
 |---|---|
+|モジュール名|LBSample|
 
 
 
 ### インポート
-|パラメータ名|設定値|
+|||
 |---|---|
+|ポート名|in|
+|データ型|TimedFloatSeq|
 
 ## LB-Dataファイルの編集
 Laputan Blueprintsのサンプル`car.lbd`を編集します。
-
+`Open bluprint`ボタンを押してファイルを選択してください。
 ![openrtmlua160](https://user-images.githubusercontent.com/6216077/37710218-541e0b66-2d50-11e8-802d-114a82b43e9b.png)
 
+`car.lbd`を開いたら、`Edit Controls`ボタンを押して`Controls`ウインドウを開いてください。
 ![openrtmlua170](https://user-images.githubusercontent.com/6216077/37710221-567b8dfc-2d50-11e8-9d75-68941dc8fe0a.png)
 
+右側に表示された`Controls`ウインドウの下の赤枠のタブを開いてボタンをクリックしてください。
 ![openrtmlua180](https://user-images.githubusercontent.com/6216077/37710237-650571da-2d50-11e8-8847-2509b2b7ee13.png)
 
+`Lubricator`ウインドウに表示されたソースコードを編集します。
 ![openrtmlua190](https://user-images.githubusercontent.com/6216077/37710256-710a545a-2d50-11e8-8ca4-95b5828f7ce0.png)
 
-![openrtmlua200](https://user-images.githubusercontent.com/6216077/37710263-75e015f0-2d50-11e8-9bb0-362cf3cdb8c0.png)
+以下のコードを上書きしてください。
 
-![openrtmlua210](https://user-images.githubusercontent.com/6216077/37710266-77d3511a-2d50-11e8-9953-a0d834e8e9ac.png)
+
+念のために`Save blueprint`ボタンを押してファイルを保存してください。
+![openrtmlua200](https://user-images.githubusercontent.com/6216077/37710263-75e015f0-2d50-11e8-9bb0-362cf3cdb8c0.png)
 
 
 
@@ -81,7 +94,12 @@ Laputan Blueprintsのサンプル`car.lbd`を編集します。
 
 ## 動作確認
 ### RTC起動
-
+RTC Builderで生成した`LBSample.lua`を`Laputan\Laputan Files\LuaModules\`以下にコピーしてください。
 ![openrtmlua370](https://user-images.githubusercontent.com/6216077/37711256-7b70a36a-2d53-11e8-8780-568e7266ae59.png)
+
+LB上で`Experiment/Design`ボタンを押すとシミュレーションを開始します。
+![openrtmlua210](https://user-images.githubusercontent.com/6216077/37710266-77d3511a-2d50-11e8-9953-a0d834e8e9ac.png)
+
+
 
 ### RTSystem作成
