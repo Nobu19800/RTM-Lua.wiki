@@ -1,3 +1,8 @@
+このページでは物理シミュレータV-REP上で動作する上で動作するRTCを作成して、以下のようにPython版サンプルコンポーネントのジョイスティックコンポーネントと接続して車体を操作するシステムの作成を行います。
+
+* https://www.youtube.com/watch?v=EaQ2oOxfhSY
+
+
 ## V-REPのインストール
 以下からV-REPのインストーラーを入手してインストールしてください。
 
@@ -32,20 +37,28 @@ RTC BuilderによるRTCの基本的な作成手順は以下のページを参考
 上のページの作成手順に従って、以下の仕様のRTCを作成してください。
 
 ### 基本プロファイル
-|パラメータ名|設定値|
+|||
 |---|---|
+|モジュール名|VREPSample|
 
 
 
 ### インポート
-|パラメータ名|設定値|
-|---|---|---|---|
+|||
+|---|---|
+|ポート名|in|
+|データ型|RTC::TimedFloatSeq|
 
 ## 動作確認
-### RTC起動
+### ロボット配置
+`robots`->`mobile`->``をドラックアンドドロップして配置します。
 ![openrtmlua380](https://user-images.githubusercontent.com/6216077/37711260-7f81a71a-2d53-11e8-8af2-60da43c26fe0.png)
+``のツリーから``の名前の右にあるアイコンをクリックするとLuaスクリプトの編集ウインドウが起動します。
 ![openrtmlua390](https://user-images.githubusercontent.com/6216077/37711268-858b96ac-2d53-11e8-86e6-6f98ca931ed9.png)
+その上に先ほど作成した`VREPSample.lua`のソースコードを全て上書きしてください。
 ![openrtmlua420](https://user-images.githubusercontent.com/6216077/37711275-8b10246c-2d53-11e8-940d-0753acb63c8c.png)
-![openrtmlua430](https://user-images.githubusercontent.com/6216077/37711279-8f7d9eee-2d53-11e8-99f3-49e041036896.png)
+### RTC起動
 
+V-REP上で以下のボタンを押すとシミュレーションが開始してRTCが起動します。
+![openrtmlua430](https://user-images.githubusercontent.com/6216077/37711279-8f7d9eee-2d53-11e8-99f3-49e041036896.png)
 ### RTSystem作成
