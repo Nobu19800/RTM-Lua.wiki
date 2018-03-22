@@ -1,3 +1,8 @@
+## 概要
+このページでは、インポートの入力データを定数倍してアウトポートから出力するRTCの作成手順を説明します。
+
+![rtm_lua13](https://user-images.githubusercontent.com/6216077/37755473-f12b74c8-2de8-11e8-93c1-076cc157dddc.png)
+
 ## ひな型の作成
 ### RTC Builderの起動
 
@@ -111,6 +116,27 @@ onExecuteをクリック後、下のON・OFFボタンをONに設定してくだ�
 
 TimedLong型はタイムスタンプ付きのLong型データを格納できます。
 
+### コンフィギュレーションパラメータの設定
+コンフィギュレーションパラメータの設定を行います。
+
+コンフィギュレーションパラメータはRT System Editor等のツール、あるいはRTC起動時に値を変更可能なパラメータです。
+データポートは連続的に値を入出力する場合に使いますが、コンフィギュレーションパラメータは制御のゲインなど変更の頻度の低いパラメータの使用するようにすると汎用性が高くなりやすいです。
+
+
+コンフィギュレーションタブを開いてください。
+
+Addボタンを押すとパラメータを追加できます。
+
+![rtm_lua12](https://user-images.githubusercontent.com/6216077/37755186-bdccca6a-2de7-11e8-83cb-5e6695b52b50.png)
+
+以下のパラメータを設定してください。
+
+|||
+|---|---|
+|名称|K|
+|データ型|long|
+|デフォルト値|10|
+
 
 #### 言語の設定
 `言語・環境`タブを開いて言語にLuaを選択してください。
@@ -147,7 +173,19 @@ test_lua.luaのnew関数内に以下の変数が定義されています。
 
 ![openrtp_lua15-1](https://user-images.githubusercontent.com/6216077/37707369-3a97d780-2d46-11e8-90de-d8fe7062cd4b.png)
 
+onExecute関数を以下のように編集してください。
 
+<pre>
+	function obj:onExecute(ec_id)
+		if self._inIn:isNew() then
+			local data = self._inIn:read()
+			self._d_out.data = data.data * self._K._value
+			self._outOut:write()
+		end
+
+		return self._ReturnCode_t.RTC_OK
+	end
+</pre>
 
 ## 動作確認
 ### RT System Editor起動
