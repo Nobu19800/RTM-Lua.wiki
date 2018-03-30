@@ -83,19 +83,92 @@ Laputan Blueprintsのサンプル`car.lbd`を編集します。
 
 以下のコードを上書きしてください。
 
+<pre>
+function OnFrame()
+	lb.drawtext(32,32,"Welcome Laputan Blueprints world!")
+	lb.drawtext(32,52,string.format("FPS=%.2f",lb.getfps()))
+	lb.drawtext(32,72,string.format("OBJ=%d",lb.getobjectcount()))
+
+	mgr:step()
+	local comp = mgr:getComponent("LBSample0")
+	local ec = comp:get_owned_contexts()[1]
+	ec:tick()
+end
+function OnInit()
+	lb.print(lb.gettime(),"Init")
+	local openrtm = require "openrtm"
+
+	mgr = openrtm.Manager
+	mgr:init({"-o","exec_cxt.periodic.type:OpenHRPExecutionContext","-o","manager.modules.load_path:LuaModules","-o","manager.components.precreate:LBSample","-o","manager.components.preconnect:LBSample0.in?port=rtcname://localhost/TkJoyStick0.pos","-o","manager.components.preactivation:LBSample0,rtcname://localhost/TkJoyStick0"})
+	mgr:activateManager()
+	mgr:runManager(true)
+end
+function OnReset()
+	lb.print(lb.gettime(),"Reset")
+	mgr:createShutdownThread(1)
+	mgr:unload("LBSample")
+	mgr:unregisterFactory("LBSample")
+end
+</pre>
+
+
+基本は上記のコードの`LBSample`の部分を変更すると、他のRTCにも適用できるようになります。
+
+`mgr:init`関数の引数について説明します。
+`-o`オプションの後にパラメータを指定します。
+
+* `"-o","exec_cxt.periodic.type:OpenHRPExecutionContext"`
+
+実行コンテキストの指定をしています。
+Laputan Blueprints上ではRTCをステップ実行したいので`OpenHRPExecutionContext`という実行コンテキストを指定します。
+
+* `"-o","manager.modules.load_path:LuaModules"`
+
+モジュールを探索するパスを指定します。
+`LBSample.lua`の存在するディレクトリを指定します。
+
+* `"-o","manager.components.precreate:LBSample"`
+
+起動時に生成するRTC名を指定します。
+
+* `"-o","manager.components.preconnect:LBSample0.in?port=rtcname://localhost/TkJoyStick0.pos"`
+
+起動時に接続するポートを指定します。
+この場合は`LBSample0`というRTCの`in`というデータポートを、`TkJoyStick0`というRTCの`pos`というポートに接続します。
+
+ただし、`TkJoyStick0`は別プロセスで指定しているため、`rtcname形式`による指定が必要になります。
+`rtcname形式`はネームサーバーからRTCを取得する方法です。`rtcname://アドレス/RTC名.ポート名`で指定します。
+
 
 念のために`Save blueprint`ボタンを押してファイルを保存してください。
 ![openrtmlua200](https://user-images.githubusercontent.com/6216077/37710263-75e015f0-2d50-11e8-9bb0-362cf3cdb8c0.png)
 
 
+* `"-o","manager.components.preactivation:LBSample0,rtcname://localhost/TkJoyStick0"`
 
+起動時にアクティブ化するRTCを指定します。
 
 
 
 ## 動作確認
+### ネームサーバー起動
+事前にネームサーバーの起動が必要です。
+
+* [OpenRTM-aistを10分で始めよう！](https://www.openrtm.org/openrtm/ja/node/6026#toc3)
+
+※OpenRTM-aist 1.2以降ではRT System Editorにネームサーバー起動ボタンがあるため、手順が簡単になっています。
+
+### TkJoyStickコンポーネントの起動
+
+TkJoyStickコンポーネントを入手して、`TkJoyStickComp.exe`を実行してください。
+
+* [ダウンロード](ダウンロード)
+
 ### RTC起動
 RTC Builderで生成した`LBSample.lua`を`Laputan\Laputan Files\LuaModules\`以下にコピーしてください。
 ![openrtmlua370](https://user-images.githubusercontent.com/6216077/37711256-7b70a36a-2d53-11e8-8780-568e7266ae59.png)
+
+
 
 LB上で`Experiment/Design`ボタンを押すとシミュレーションを開始します。
 ![openrtmlua210](https://user-images.githubusercontent.com/6216077/37710266-77d3511a-2d50-11e8-9953-a0d834e8e9ac.png)
@@ -103,3 +176,5 @@ LB上で`Experiment/Design`ボタンを押すとシミュレーションを開�
 
 
 ### RTSystem作成
+
+起動時に
