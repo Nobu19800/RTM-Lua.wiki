@@ -136,7 +136,7 @@ Laputan Blueprints上ではRTCをステップ実行したいので`OpenHRPExecut
 起動時に接続するポートを指定します。
 この場合は`LBSample0`というRTCの`in`というデータポートを、`TkJoyStick0`というRTCの`pos`というポートに接続します。
 
-ただし、`TkJoyStick0`は別プロセスで指定しているため、`rtcname形式`による指定が必要になります。
+ただし、`TkJoyStick0`は別プロセスで起動しているため、`rtcname形式`による指定が必要になります。
 `rtcname形式`はネームサーバーからRTCを取得する方法です。`rtcname://アドレス/RTC名.ポート名`で指定します。
 
 
