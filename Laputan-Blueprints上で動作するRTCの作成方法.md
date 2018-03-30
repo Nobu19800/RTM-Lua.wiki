@@ -59,13 +59,37 @@ RTC BuilderによるRTCの基本的な作成手順は以下のページを参考
 |---|---|
 |モジュール名|LBSample|
 
+## アクティビティ
 
+`onExecute`を有効にしてください。
 
 ### インポート
 |||
 |---|---|
 |ポート名|in|
 |データ型|TimedFloatSeq|
+
+### LBSample.luaの編集
+
+`LBSample.lua`のonExecute関数を編集します。
+
+<pre>
+	function obj:onExecute(ec_id)
+		if self._inIn:isNew() then
+			local data = self._inIn:read()
+			lb.controls.Accel.setvalue(data.data[2]/3)
+			lb.controls.Handle.setvalue(-data.data[1]/2)
+		end
+		return self._ReturnCode_t.RTC_OK
+	end
+</pre>
+
+InPortのデータを読み込んで、車のアクセル、ステアリングに入力しています。
+
+Laputan Blueprintsの関数については情報が少ないのですが、以下のサイトなどに少し情報があるみたいです。
+
+* (RigidChips Wiki)[https://www4.atwiki.jp/rigidchips/pages/47.html]
+
 
 ## LB-Dataファイルの編集
 Laputan Blueprintsのサンプル`car.lbd`を編集します。
@@ -184,3 +208,21 @@ LB上で`Experiment/Design`ボタンを押すとシミュレーションを開�
 
 まずRTCの起動に成功している場合は、以下のようにネームサービスビューにRTCが表示されます。
 
+![openrtmlua460](https://user-images.githubusercontent.com/6216077/38156933-15829f1a-34bd-11e8-975f-d1e4f1b712b0.png)
+
+`Open New System Editor`ボタンを押してシステムダイアグラムを表示してください。
+
+![openrtmlua470](https://user-images.githubusercontent.com/6216077/38156959-3f7e86b2-34bd-11e8-8089-b8d87333e91f.png)
+
+ネームサービスビューからシステムダイアグラムにRTCをドラックアンドドロップしてください。
+
+![openrtmlua480](https://user-images.githubusercontent.com/6216077/38157017-b6837524-34bd-11e8-8302-91c352f2e786.png)
+
+`TkJoyStick0`の`in`のInPortを、`LBSample`の`out`のOutPortにドラックアンドドロップしてください。
+これで通信ができるようになります。
+
+![openrtmlua450](https://user-images.githubusercontent.com/6216077/38157072-3f5c6c02-34be-11e8-863a-d15396f7a821.png)
+
+`All Activate`ボタンを押すと`TkJoyStick0`からデータが送信されるため操作ができるようになります。
+
+![openrtmlua490](https://user-images.githubusercontent.com/6216077/38157104-a941a66e-34be-11e8-874f-e97ef109481a.png)
