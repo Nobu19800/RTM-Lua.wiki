@@ -59,6 +59,8 @@ AviUtlやNScripter2上でもRTCを起動できますが、実用性は皆無で�
 #### 高速
 JITコンパイラのLuaJIT利用により、C++に匹敵する速度で動作が可能です。
 
+* 実験結果(実験結果)
+
 ### OpenRTM Lua版を使う事による、RTMユーザーにとってのメリット
 既存のRTMに対応していないアプリケーションをRTC化することにより、様々なRTシステムが開発可能になります。
 
@@ -70,11 +72,12 @@ Luaスクリプト機能をサポートしているアプリケーションを�
 
 
 ## ダウンロード
-* [OpenRTM Lua 0.1.1](https://drive.google.com/a/nobu777.net/uc?authuser=0&id=1GifXYwg9fkym20ijqrYwdqPaY4Spqb--&export=download)
-* [OpenRTM Lua 0.1.0](https://drive.google.com/a/nobu777.net/uc?authuser=0&id=1So8CKFvfHM2dOEOsLggKd6M3V-Rx16E8&export=download)
+
+* ダウンロード(ダウンロード)
 
 ## 動作確認
 ダウンロードしたファイルを展開して、バッチファイルを起動するとサンプルコンポーネントが起動します。
+サンプルコンポーネントの実行にはインストール不要です。
 
 * ConsoleIn.bat
 * ConsoleOut.bat
@@ -88,44 +91,24 @@ RTSystemEditor、ネームサーバーはOpenRTM-aistのものを使用してく
 
 * [OpenRTM-aist](http://www.openrtm.org/openrtm/ja/node/6026)
 
+openrtm.orgが閉鎖している場合は以下のサイトから入手してください。
+* [openrtm.github.io](https://openrtm.github.io/)
+
 ## インストール方法
-Lua for WindowsによりLuaをインストールしてください。
 
-* [Lua for Windows](https://github.com/rjpcomputing/luaforwindows/releases)
-
-Luaをインストールしたフォルダのluaフォルダに、[OpenRTM Lua版のソースコード](https://github.com/Nobu19800/RTM-Lua/archive/master.zip)のopenrtmフォルダをコピーしてください。
-
-* 例：C:\Program Files (x86)\Lua\5.1\lua\openrtm
-
-
-[LUA-RFC-4122-UUID-Generator](https://github.com/tcjennings/LUA-RFC-4122-UUID-Generator)をダウンロードして、luaフォルダ以下にLUA-RFC-4122-UUID-Generatorという名前のフォルダ名でコピーしてください。
-
-* 例：C:\Program Files (x86)\Lua\5.1\lua\LUA-RFC-4122-UUID-Generator
-
-これで完了です。
+* [Windows](Windowsへのインストール手順)
+* [Ubuntu](Ubuntuへのインストール手順)
 
 ## RTC作成方法
 ConsoleIn.luaのサンプルを例に、RTC作成方法を説明します。
 
-### IDLパス指定
-RTC.idl等のIDLファイルが存在するディレクトリのパスを指定する必要があります。
-この部分についてはほかのRTM実装と勝手が違うので注意してください。
 
-`openrtm_idl_path = "../idl"`
 
 ### モジュールロード
 以下のようにモジュールのロードを行います。
 
 <pre>
-local Manager = require "openrtm.Manager"
-local Factory = require "openrtm.Factory"
-local Properties = require "openrtm.Properties"
-local RTObject = require "openrtm.RTObject"
-
-local InPort = require "openrtm.InPort"
-local OutPort = require "openrtm.OutPort"
-local CorbaConsumer = require "openrtm.CorbaConsumer"
-local CorbaPort = require "openrtm.CorbaPort"
+local openrtm  = require "openrtm"
 </pre>
 
 ### RTCの仕様を定義
@@ -133,16 +116,16 @@ local CorbaPort = require "openrtm.CorbaPort"
 
 <pre>
 local consolein_spec = {
-  "implementation_id","ConsoleIn",
-  "type_name","ConsoleIn",
-  "description","Console output component",
-  "version","1.0",
-  "vendor","Vender Name",
-  "category","example",
-  "activity_type","DataFlowComponent",
-  "max_instance","10",
-  "language","Lua",
-  "lang_type","script"}
+  ["implementation_id"]="ConsoleIn",
+  ["type_name"]="ConsoleIn",
+  ["description"]="Console output component",
+  ["version"]="1.0",
+  ["vendor"]="Vendor Name",
+  ["category"]="example",
+  ["activity_type"]="DataFlowComponent",
+  ["max_instance"]="10",
+  ["language"]="Lua",
+  ["lang_type"]="script"}
 </pre>
 
 ### RTCのテーブル作成
@@ -152,7 +135,7 @@ RTCのテーブルを作成する関数を定義します。
 local ConsoleIn = {}
 ConsoleIn.new = function(manager)
 	local obj = {}
-	setmetatable(obj, {__index=RTObject.new(manager)})
+	setmetatable(obj, {__index=openrtm.RTObject.new(manager)})
 	function obj:onInitialize()
 	   (省略)
 	end
@@ -169,9 +152,12 @@ end
 
 * アウトポート
 <pre>
+ConsoleIn.new = function(manager)
+	(省略)
+	obj._d_out = openrtm.RTCUtil.instantiateDataType("::RTC::TimedLong")
+	obj._outOut = openrtm.OutPort.new("out",obj._d_out,"::RTC::TimedLong")
+	(省略)
 	function obj:onInitialize()
-		self._d_out = {tm={sec=0,nsec=0},data=0}
-		self._outOut = OutPort.new("out",self._d_out,"::RTC::TimedLong")
 		self:addOutPort("out",self._outOut)
 
 		return self._ReturnCode_t.RTC_OK
@@ -180,16 +166,21 @@ end
 
 * インポート
 <pre>
+ConsoleOut.new = function(manager)
+	(省略)
+	obj._d_in = openrtm.RTCUtil.instantiateDataType("::RTC::TimedLong")
+	obj._inIn = openrtm.InPort.new("in",obj._d_in,"::RTC::TimedLong")
+	(省略)
 	function obj:onInitialize()
-		self._d_in = {tm={sec=0,nsec=0},data=0}
-		self._inIn = InPort.new("in",self._d_in,"::RTC::TimedLong")
 		self:addInPort("in",self._inIn)
 
 		return self._ReturnCode_t.RTC_OK
 	end
 </pre>
 
-`OutPort.new("out",self._d_out,"::RTC::TimedLong")`のように、データ型は文字列で指定する必要があります。
+`openrtm.RTCUtil.instantiateDataType`関数により、データを格納する変数を初期化できます。
+
+`openrtm.OutPort.new("out",self._d_out,"::RTC::TimedLong")`のように、データ型は文字列で指定する必要があります。
 
 ### サービスポート(プロバイダ)
 プロバイダ側のサービスポートを生成するためには、まずプロバイダのテーブルを作成します。
@@ -222,10 +213,13 @@ end
 onInitialize関数内でポートの生成、登録を行います。
 
 <pre>
+MyServiceProvider.new = function(manager)
+	(省略)
+	obj._myServicePort = openrtm.CorbaPort.new("MyService")
+	obj._myservice0 = MyServiceSVC_impl.new()
+	(省略)
 	function obj:onInitialize()
-		self._myServicePort = CorbaPort.new("MyService")
-		self._myservice0 = MyServiceSVC_impl.new()
-		self._myServicePort:registerProvider("myservice0", "MyService", self._myservice0, "../idl/MyService.idl", "IDL:SimpleService/MyService:1.0")
+		self._myServicePort:registerProvider("myservice0", "MyService", self._myservice0, "idl/MyService.idl", "IDL:SimpleService/MyService:1.0")
 
 		self:addPort(self._myServicePort)
 
@@ -240,10 +234,13 @@ onInitialize関数内でポートの生成、登録を行います。
 `self._myServicePort:registerConsumer("myservice0", "MyService", self._myservice0, "../idl/MyService.idl")`のようにIDLファイル名を文字列で指定する必要があります。
 
 <pre>
+MyServiceConsumer.new = function(manager)
+	(省略)
+	obj._myServicePort = openrtm.CorbaPort.new("MyService")
+	obj._myservice0 = openrtm.CorbaConsumer.new("IDL:SimpleService/MyService:1.0")
+	(省略)
 	function obj:onInitialize()
-		self._myServicePort = CorbaPort.new("MyService")
-		self._myservice0 = CorbaConsumer.new("IDL:SimpleService/MyService:1.0")
-		self._myServicePort:registerConsumer("myservice0", "MyService", self._myservice0, "../idl/MyService.idl")
+		self._myServicePort:registerConsumer("myservice0", "MyService", self._myservice0, "idl/MyService.idl")
 		self:addPort(self._myServicePort)
 
 		return self._ReturnCode_t.RTC_OK
@@ -262,13 +259,13 @@ self._myservice0:_ptr():set_value(val)
 <pre>
 local configsample_spec = {
   (省略)
-  "conf.default.int_param0", "0",
-  "conf.default.int_param1", "1",
-  "conf.default.double_param0", "0.11",
-  "conf.default.double_param1", "9.9",
-  "conf.default.str_param0", "hoge",
-  "conf.default.str_param1", "dara",
-  "conf.default.vector_param0", "0.0,1.0,2.0,3.0,4.0"}
+  ["conf.default.int_param0"]="0",
+  ["conf.default.int_param1"]="1",
+  ["conf.default.double_param0"]="0.11",
+  ["conf.default.double_param1"]="9.9",
+  ["conf.default.str_param0"]="hoge",
+  ["conf.default.str_param1"]="dara",
+  ["conf.default.vector_param0"]="0.0,1.0,2.0,3.0,4.0"}
 </pre>
 
 onInitialize関数で変数をバインドします。
@@ -295,7 +292,7 @@ onExecuteコールバックなどを定義する場合についても、関数�
 		io.write("Please input number: ")
 		local data = tonumber(io.read())
 		self._d_out.data = data
-		OutPort.setTimestamp(self._d_out)
+		openrtm.OutPort.setTimestamp(self._d_out)
 		self._outOut:write()
 		return self._ReturnCode_t.RTC_OK
 	end
@@ -309,13 +306,13 @@ onExecuteコールバックなどを定義する場合についても、関数�
 以下のようにRTCの登録、生成関数を定義します。
 
 <pre>
-local ConsoleInInit = function(manager)
-	local prof = Properties.new({defaults_str=consolein_spec})
-	manager:registerFactory(prof, ConsoleIn.new, Factory.Delete)
+ConsoleIn.Init = function(manager)
+	local prof = openrtm.Properties.new({defaults_map=consolein_spec})
+	manager:registerFactory(prof, ConsoleIn.new, openrtm.Factory.Delete)
 end
 
-function MyModuleInit(manager)
-	ConsoleInInit(manager)
+local MyModuleInit = function(manager)
+	ConsoleIn.Init(manager)
 	local comp = manager:createComponent("ConsoleIn")
 end
 </pre>
@@ -324,8 +321,8 @@ end
 以下のようにRTC生成関数を設定してマネージャを起動します。
 
 <pre>
-local manager = Manager
-manager:init({})
+local manager = openrtm.Manager
+manager:init(arg)
 manager:setModuleInitProc(MyModuleInit)
 manager:activateManager()
 manager:runManager()
@@ -342,6 +339,7 @@ MITライセンス
 * [LuaIDL](https://github.com/LuaDist/luaidl)
 * [loop](https://github.com/LuaDist/loop)
 * [LuaSocket](https://github.com/diegonehab/luasocket)
+* [LuaLogging ](https://github.com/Neopallium/lualogging)
 * [LUA-RFC-4122-UUID-Generator](https://github.com/tcjennings/LUA-RFC-4122-UUID-Generator)
 
 ## 他のRTM実装とデータポート通信する場合について
@@ -370,6 +368,25 @@ python setup.py install
 </pre>
 
 ## LuaJITの利用
+
+### Windows
+
+[ダウンロード](ダウンロード)からLuaJIT用のバイナリを入手して利用してください。
+
+luajit.exeにLuaファイルをドラッグアンドドロップするか、以下のコマンドを入力してください。
+
+<pre>
+bin\luajit test.lua
+</pre>
+
+### Ubuntu
+
+以下のコマンドでインストールして使用してください。
+
+<pre>
+sudo apt-get install luajit
+</pre>
+
 
 ## 開発メモ
 ### コルーチン
