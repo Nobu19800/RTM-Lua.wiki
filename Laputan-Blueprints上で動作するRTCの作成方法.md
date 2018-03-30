@@ -140,13 +140,16 @@ Laputan Blueprints上ではRTCをステップ実行したいので`OpenHRPExecut
 `rtcname形式`はネームサーバーからRTCを取得する方法です。`rtcname://アドレス/RTC名.ポート名`で指定します。
 
 
+* `"-o","manager.components.preactivation:LBSample0,rtcname://localhost/TkJoyStick0"`
+
+起動時にアクティブ化するRTCを指定します。
+
+
 念のために`Save blueprint`ボタンを押してファイルを保存してください。
 ![openrtmlua200](https://user-images.githubusercontent.com/6216077/37710263-75e015f0-2d50-11e8-9bb0-362cf3cdb8c0.png)
 
 
-* `"-o","manager.components.preactivation:LBSample0,rtcname://localhost/TkJoyStick0"`
 
-起動時にアクティブ化するRTCを指定します。
 
 
 
