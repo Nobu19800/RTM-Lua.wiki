@@ -217,7 +217,7 @@ LB上で`Experiment/Design`ボタンを押すとシミュレーションを開�
 
 ![openrtmlua480](https://user-images.githubusercontent.com/6216077/38157017-b6837524-34bd-11e8-8302-91c352f2e786.png)
 
-`TkJoyStick0`の`in`のInPortを、`LBSample`の`out`のOutPortにドラックアンドドロップしてください。
+`TkJoyStick0`の`in`のInPortを、`LBSample0`の`out`のOutPortにドラックアンドドロップしてください。
 これで通信ができるようになります。
 
 ![openrtmlua450](https://user-images.githubusercontent.com/6216077/38157072-3f5c6c02-34be-11e8-863a-d15396f7a821.png)
