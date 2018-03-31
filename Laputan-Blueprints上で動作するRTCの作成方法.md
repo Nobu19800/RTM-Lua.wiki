@@ -91,7 +91,7 @@ InPortのデータを読み込んで、車のアクセル、ステアリング�
 
 Laputan Blueprintsの関数については情報が少ないのですが、以下のサイトなどに少し情報があるみたいです。
 
-* (RigidChips Wiki)[https://www4.atwiki.jp/rigidchips/pages/47.html]
+* [RigidChips Wiki](https://www4.atwiki.jp/rigidchips/pages/47.html)
 
 
 ## LB-Dataファイルの編集
