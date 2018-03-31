@@ -86,6 +86,9 @@ RTC BuilderによるRTCの基本的な作成手順は以下のページを参考
 
 InPortのデータを読み込んで、車のアクセル、ステアリングに入力しています。
 
+編集した`LBSample.lua`を`Laputan\Laputan Files\LuaModules\`以下にコピーしてください。
+![openrtmlua370](https://user-images.githubusercontent.com/6216077/37711256-7b70a36a-2d53-11e8-8780-568e7266ae59.png)
+
 Laputan Blueprintsの関数については情報が少ないのですが、以下のサイトなどに少し情報があるみたいです。
 
 * (RigidChips Wiki)[https://www4.atwiki.jp/rigidchips/pages/47.html]
@@ -192,10 +195,6 @@ TkJoyStickコンポーネントを入手して、`TkJoyStickComp.exe`を実行�
 * [ダウンロード](ダウンロード)
 
 ### RTC起動
-RTC Builderで生成した`LBSample.lua`を`Laputan\Laputan Files\LuaModules\`以下にコピーしてください。
-![openrtmlua370](https://user-images.githubusercontent.com/6216077/37711256-7b70a36a-2d53-11e8-8780-568e7266ae59.png)
-
-
 
 LB上で`Experiment/Design`ボタンを押すとシミュレーションを開始します。
 ![openrtmlua210](https://user-images.githubusercontent.com/6216077/37710266-77d3511a-2d50-11e8-9953-a0d834e8e9ac.png)
