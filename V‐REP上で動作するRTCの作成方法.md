@@ -36,18 +36,64 @@ RTC BuilderによるRTCの基本的な作成手順は以下のページを参考
 
 上のページの作成手順に従って、以下の仕様のRTCを作成してください。
 
+
+
 ### 基本プロファイル
 |||
 |---|---|
 |モジュール名|VREPSample|
 
 
+### アクティビティ
+
+`onExecute`を有効にしてください。
 
 ### インポート
 |||
 |---|---|
 |ポート名|in|
 |データ型|RTC::TimedFloatSeq|
+
+
+### VREPSample.luaの編集
+
+ソースコードの先頭付近に以下の行を追加して、シミュレーションのスレッドと自動的に切り替える機能をオフにしてください。
+機能をオフにした場合、`simSwitchThread`関数によりシミュレーションを進める必要があります。
+
+<pre>
+simSetThreadAutomaticSwitch(false)
+</pre>
+
+`onExecute`関数を以下のように編集してください。
+
+<pre>
+	function obj:onExecute(ec_id)
+            simSwitchThread()
+            if self._inIn:isNew() then
+                local data = self._inIn:read()
+                local joint_front_left_wheel=simGetObjectHandle('joint_front_left_wheel')
+                local joint_front_right_wheel=simGetObjectHandle('joint_front_right_wheel')
+                local joint_back_right_wheel=simGetObjectHandle('joint_back_right_wheel')
+                local joint_back_left_wheel=simGetObjectHandle('joint_back_left_wheel')
+
+                simSetJointTargetVelocity(joint_front_left_wheel, data.data[2]/50+data.data[1]/50)
+                simSetJointTargetVelocity(joint_front_right_wheel, -data.data[2]/50+data.data[1]/50)
+                simSetJointTargetVelocity(joint_back_right_wheel, -data.data[2]/50+data.data[1]/50)
+                simSetJointTargetVelocity(joint_back_left_wheel, data.data[2]/50+data.data[1]/50)
+            end
+            return self._ReturnCode_t.RTC_OK
+	end
+</pre>
+
+`simSwitchThread`関数によりシミュレーションを1ステップ進めています。
+
+InPortで読み込んだデータを車輪の速度に入力しています。
+
+
+V-REPの関数については以下のページが参考になります。
+
+* [Virtual Robot Experimentation Platform
+USER MANUAL](http://www.coppeliarobotics.com/helpFiles/en/apiOverview.htm)
 
 ## 動作確認
 ### ロボット配置
@@ -61,4 +107,48 @@ RTC BuilderによるRTCの基本的な作成手順は以下のページを参考
 
 V-REP上で以下のボタンを押すとシミュレーションが開始してRTCが起動します。
 ![openrtmlua430](https://user-images.githubusercontent.com/6216077/37711279-8f7d9eee-2d53-11e8-99f3-49e041036896.png)
+
 ### RTSystem作成
+
+まずRTCの起動に成功している場合は、以下のようにネームサービスビューにRTCが表示されます。
+
+![openrtmlua550](https://user-images.githubusercontent.com/6216077/38161053-f6efeed6-3502-11e8-8b12-57f12b3ea6fb.png)
+
+`Open New System Editor`ボタンを押してシステムダイアグラムを表示してください。
+
+![openrtmlua560](https://user-images.githubusercontent.com/6216077/38161073-1fc67a14-3503-11e8-9060-9c843854d4bc.png)
+
+ネームサービスビューからシステムダイアグラムにRTCをドラックアンドドロップしてください。
+
+![openrtmlua570](https://user-images.githubusercontent.com/6216077/38161105-70eb8f10-3503-11e8-9b5d-c4435d4b4bba.png)
+
+
+`TkJoyStick0`の`pos`のOutPortを、VRepSample0のinのInPortにドラックアンドドロップしてください。 これで通信ができるようになります。
+
+![openrtmlua580](https://user-images.githubusercontent.com/6216077/38161120-cd5672ec-3503-11e8-8a8d-065fa7c2e5ab.png)
+
+`All Activate`ボタンを押すと`TkJoyStick0`からデータが送信されるため操作ができるようになります。
+
+![openrtmlua590](https://user-images.githubusercontent.com/6216077/38161127-e8b34b6e-3503-11e8-8a9a-4e96c2a41ba4.png)
+
+
+### コネクタ接続、RTCのアクティブ化の自動化
+
+VRepSample.luaのmanager:init関数の引数を以下のように変更してください。
+
+<pre>
+manager:init({"-o", "manager.components.preconnect:VRepSample0.in?port=rtcname://localhost/TkJoyStick0.pos", "-o", "manager.components.preactivation:VRepSample0,rtcname://localhost/TkJoyStick0"})
+</pre>
+
+`-o`オプションでパラメータの設定ができます。
+
+* `"-o", "manager.components.preconnect:VRepSample0.in?port=rtcname://localhost/TkJoyStick0.pos"`
+
+起動時に接続するポートを指定します。 この場合は`VRepSample0`というRTCの`in`というデータポートを、`TkJoyStick0`というRTCの`pos`というポートに接続します。
+
+ただし、`TkJoyStick0`は別プロセスで起動しているため、`rtcname形式`による指定が必要になります。 `rtcname形式`はネームサーバーからRTCを取得する方法です。`rtcname://アドレス/RTC名.ポート名`で指定します。
+
+* `"-o","manager.components.preactivation:VRepSample0,rtcname://localhost/TkJoyStick0"`
+
+
+起動時にアクティブ化するRTCを指定します。
