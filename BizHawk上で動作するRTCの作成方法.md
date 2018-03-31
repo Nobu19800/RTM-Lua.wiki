@@ -41,6 +41,9 @@ RTC BuilderによるRTCの基本的な作成手順は以下のページを参考
 |---|---|
 |モジュール名|BizHawkSample|
 
+### アクティビティ
+
+`onExecute`を有効にしてください。
 
 ### インポート
 |||
@@ -48,11 +51,44 @@ RTC BuilderによるRTCの基本的な作成手順は以下のページを参考
 |ポート名|in|
 |データ型|RTC::TimedFloatSeq|
 
+### BizHawkSample.luaの編集
+
+`BizHawkSample.lua`の`onExecute`関数を以下のように編集してください。
+
+<pre>
+	function obj:onExecute(ec_id)
+		if self._inIn:isNew() then
+			local data = self._inIn:read()
+			local buttons = {["Left"]=false, ["Right"]=false, ["A"]=false}
+			if data.data[1] > 20 then
+				buttons["Right"] = true
+			elseif data.data[1] < -20 then
+				buttons["Left"] = true
+			end
+			if data.data[2] > 70 then
+				buttons["A"] = true
+			end
+			joypad.set(buttons, 1)
+		end
+		emu.frameadvance()
+		return self._ReturnCode_t.RTC_OK
+	end
+</pre>
+
+InPortの入力データを、コントローラーの入力に設定しています。
+`emu.frameadvance()`でフレームを更新しています。
+
+
+編集した`BizHawkSample.lua`を`BizHawk-1.12.2\Lua`にコピーしてください。
 
 ![openrtmlua240](https://user-images.githubusercontent.com/6216077/37710279-80d5d2ec-2d50-11e8-9fd7-e35613d4081e.png)
 
 
-### ファイル編集
+
+BizHawkの関数については、以下のページに説明があります。
+
+- [TasVideos](http://tasvideos.org/Bizhawk/LuaFunctions.html)
+
 
 ## ROMの入手
 BizHawkで動作可能なROMイメージを入手してください。
@@ -82,6 +118,49 @@ BizHawkで動作可能なROMイメージを入手してください。
 
 ### RTSystem作成
 
+まずRTCの起動に成功している場合は、以下のようにネームサービスビューにRTCが表示されます。
+
+![openrtmlua500](https://user-images.githubusercontent.com/6216077/38160876-337f7352-34ff-11e8-83b1-75dac6663ad0.png)
+
+`Open New System Editor`ボタンを押してシステムダイアグラムを表示してください。
+
+![openrtmlua510](https://user-images.githubusercontent.com/6216077/38160886-61b28cfa-34ff-11e8-9d62-4e1f36788e20.png)
+
+ネームサービスビューからシステムダイアグラムにRTCをドラックアンドドロップしてください。
+
+![openrtmlua520](https://user-images.githubusercontent.com/6216077/38160923-2a4c3418-3500-11e8-91e2-67b6bac78ff9.png)
+
+`TkJoyStick0`の`pos`のOutPortを、`BizHawkSample0`の`in`のInPortにドラックアンドドロップしてください。
+これで通信ができるようになります。
+
+`All Activate`ボタンを押すと`TkJoyStick0`からデータが送信されるため操作ができるようになります。
+
+![openrtmlua540](https://user-images.githubusercontent.com/6216077/38160938-b0843e68-3500-11e8-84cd-89c80e918d2c.png)
+
+
+
 `Emulation`->`Pause`をクリックするとゲームを再開します。
 
 ![openrtmlua90](https://user-images.githubusercontent.com/6216077/37710175-30e36b32-2d50-11e8-9dfc-8d26ec9e6102.png)
+
+
+### コネクタ接続、RTCのアクティブ化の自動化
+
+'BizHawkSample.lua'の`manager:init`関数の引数を以下のように変更してください。
+
+<pre>
+manager:init({"-o", "manager.components.preconnect:BizHawkSample0.in?port=rtcname://localhost/TkJoyStick0.pos", "-o", "manager.components.preactivation:BizHawkSample0,rtcname://localhost/TkJoyStick0"})
+</pre>
+
+`-o`オプションでパラメータの設定ができます。
+
+* `"-o", "manager.components.preconnect:BizHawkSample0.in?port=rtcname://localhost/TkJoyStick0.pos"`
+
+起動時に接続するポートを指定します。 この場合はBizHawkSample0というRTCのinというデータポートを、TkJoyStick0というRTCのposというポートに接続します。
+
+ただし、`TkJoyStick0`は別プロセスで起動しているため、`rtcname形式`による指定が必要になります。 `rtcname形式`はネームサーバーからRTCを取得する方法です。`rtcname://アドレス/RTC名.ポート名`で指定します。
+
+
+* `"-o","manager.components.preactivation:LBSample0,rtcname://localhost/TkJoyStick0"`
+
+起動時にアクティブ化するRTCを指定します。
