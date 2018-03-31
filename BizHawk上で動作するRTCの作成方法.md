@@ -146,7 +146,7 @@ BizHawkで動作可能なROMイメージを入手してください。
 
 ### コネクタ接続、RTCのアクティブ化の自動化
 
-'BizHawkSample.lua'の`manager:init`関数の引数を以下のように変更してください。
+`BizHawkSample.lua`の`manager:init`関数の引数を以下のように変更してください。
 
 <pre>
 manager:init({"-o", "manager.components.preconnect:BizHawkSample0.in?port=rtcname://localhost/TkJoyStick0.pos", "-o", "manager.components.preactivation:BizHawkSample0,rtcname://localhost/TkJoyStick0"})
