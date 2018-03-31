@@ -139,6 +139,9 @@ Addボタンを押すとパラメータを追加できます。
 |名称|K|
 |データ型|long|
 |デフォルト値|10|
+|制約条件|0<x<100|
+|Widget|spin|
+
 
 
 #### 言語の設定
@@ -226,5 +229,39 @@ System Diagram上でRTSystemを作成します。
 
 既にダウンロード済みの場合は、そちらで起動しても問題ありません。
 
+RTCが正常に起動した場合は、RT System EditorのネームサービスビューにRTCが表示されます。
+
+![openrtmlua600](https://user-images.githubusercontent.com/6216077/38162731-cf32856a-3521-11e8-9977-cbd56670e7a6.png)
+
+
 #### ポート接続、アクティブ化
 
+RT System Editorの`Open New System Editor`ボタンを押してシステムダイアグラムを表示してください。
+
+![openrtmlua630](https://user-images.githubusercontent.com/6216077/38162747-0e8797dc-3522-11e8-903b-c5a49044b3a7.png)
+
+システムダイアグラム上にRTCをドラックアンドドロップしてください。
+
+![openrtmlua610](https://user-images.githubusercontent.com/6216077/38162737-efa4725e-3521-11e8-8da2-b32be9d7d686.png)
+
+InPortをOutPortにドラックアンドドロップしてコネクタを接続してください。
+
+![openrtmlua620](https://user-images.githubusercontent.com/6216077/38162767-53adf69e-3522-11e8-9f22-d142299788f3.png)
+
+`All Activate`ボタンを押すとRTCがアクティブ化して動作を開始します。
+RTCが緑色に変化しない場合がありますが、動作に問題はありません。
+
+![openrtmlua640](https://user-images.githubusercontent.com/6216077/38162778-78fde1ca-3522-11e8-949a-d48cc5335dd1.png)
+
+ConsoleIn.luaを実行した時に起動したウィンドウに数値を入力すると、ConsoleOut側で10倍した数値が表示されます。
+
+`test_lua0`のコンフィギュレーションパラメータ`K`を操作すると、ConsoleIn側で入力した数値が同じでもConsoleOut側で表示される数値が変化します。
+
+システムダイアグラム上の`test_lua0`をクリックして、コンフィグレーションビューの編集ボタンを押してください。
+
+![openrtmlua650](https://user-images.githubusercontent.com/6216077/38162822-3540184e-3523-11e8-9412-57c514af3120.png)
+
+編集ボタンで表示されたウインドウでコンフィギュレーションパラメータの操作ができます。
+今回はWidgetをspinに設定したため、スピンボックスで設定できます。
+
+![openrtmlua660](https://user-images.githubusercontent.com/6216077/38162843-9de72f68-3523-11e8-88ab-2b697e52a406.png)
