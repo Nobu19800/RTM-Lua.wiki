@@ -6,8 +6,8 @@ $ sudo apt-get install luarocks
 </pre>
 
 
-LuaSocket、LOOP、OiLをインストールしてください。
-OiLのインストールだけでほかは自動的にインストールされるかもしれません。
+LuaSocket、LOOP、OiL、LuaLoggingをインストールしてください。
+OiLのインストールだけで、LuaSocketとLOOPは自動的にインストールされるかもしれません。
 
 <pre>
 $ sudo luarocks install luasocket
