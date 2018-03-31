@@ -56,7 +56,7 @@ AviUtlやNScripter2上でもRTCを起動できますが、実用性は皆無で�
 * NScripter2
 * LÖVE
 
-##### 仕様手順
+##### 利用手順
 
 * [V‐REP上で動作するRTCの作成方法](V‐REP上で動作するRTCの作成方法)
 * [BizHawk上で動作するRTCの作成方法](BizHawk上で動作するRTCの作成方法)
