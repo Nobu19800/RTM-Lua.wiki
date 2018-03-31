@@ -161,7 +161,8 @@ test_lua.luaをSciTE等のエディタで開いてください。
 
 
 test_lua.luaのnew関数内に以下の変数が定義されています。
-
+|変数名|意味|
+|---|---|
 |obj._d_out|OutPort出力データを格納する変数|
 |obj._d_in|InPort入力データを格納する変数|
 |obj._outOut|OutPortオブジェクト|
