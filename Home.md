@@ -146,10 +146,13 @@ RTCのテーブルを作成する関数を定義します。
 local ConsoleIn = {}
 ConsoleIn.new = function(manager)
 	local obj = {}
+	-- RTObjectをメタオブジェクトに設定する
 	setmetatable(obj, {__index=openrtm.RTObject.new(manager)})
+	-- 初期化時のコールバック関数
 	function obj:onInitialize()
 	   (省略)
 	end
+	-- アクティブ状態の時の実行関数
 	function obj:onExecute(ec_id)
 	   (省略)
 	end
@@ -161,28 +164,44 @@ end
 ### データポート
 アウトポート、インポート、サービスポートをonInitialize関数で追加します。
 
-* アウトポート
+#### アウトポート
 <pre>
 ConsoleIn.new = function(manager)
 	(省略)
+	-- データ格納変数
 	obj._d_out = openrtm.RTCUtil.instantiateDataType("::RTC::TimedLong")
+	-- アウトポート生成
 	obj._outOut = openrtm.OutPort.new("out",obj._d_out,"::RTC::TimedLong")
 	(省略)
 	function obj:onInitialize()
+		-- ポート追加
 		self:addOutPort("out",self._outOut)
 
 		return self._ReturnCode_t.RTC_OK
 	end
 </pre>
 
-* インポート
+データの出力を行う場合は、`obj._d_out`に送信データを格納後、`obj._outOut`のwrite関数を実行します。
+
+<pre>
+io.write("Please input number: ")
+-- 出力データ格納
+self._d_out.data = 1
+-- データ書き込み
+self._outOut:write()
+</pre>
+
+#### インポート
 <pre>
 ConsoleOut.new = function(manager)
 	(省略)
+	-- データ格納変数
 	obj._d_in = openrtm.RTCUtil.instantiateDataType("::RTC::TimedLong")
+	-- インポート生成
 	obj._inIn = openrtm.InPort.new("in",obj._d_in,"::RTC::TimedLong")
 	(省略)
 	function obj:onInitialize()
+		-- ポート追加
 		self:addInPort("in",self._inIn)
 
 		return self._ReturnCode_t.RTC_OK
@@ -192,6 +211,21 @@ ConsoleOut.new = function(manager)
 `openrtm.RTCUtil.instantiateDataType`関数により、データを格納する変数を初期化できます。
 
 `openrtm.OutPort.new("out",self._d_out,"::RTC::TimedLong")`のように、データ型は文字列で指定する必要があります。
+
+
+入力データを読み込む場合は、`obj._inIn`のread関数を使用します。
+
+
+<pre>
+-- バッファに新規データがあるかを確認
+if self._inIn:isNew() then
+	-- データ読み込み
+	local data = self._inIn:read()
+	print("Received: ", data.data)
+end
+</pre>
+
+`isNew`関数で新規データの有無を確認できます。
 
 ### サービスポート(プロバイダ)
 プロバイダ側のサービスポートを生成するためには、まずプロバイダのテーブルを作成します。
@@ -226,12 +260,15 @@ onInitialize関数内でポートの生成、登録を行います。
 <pre>
 MyServiceProvider.new = function(manager)
 	(省略)
+	-- サービスポート生成
 	obj._myServicePort = openrtm.CorbaPort.new("MyService")
+	-- プロバイダオブジェクト生成
 	obj._myservice0 = MyServiceSVC_impl.new()
 	(省略)
 	function obj:onInitialize()
+		-- サービスポートにプロバイダオブジェクトを登録
 		self._myServicePort:registerProvider("myservice0", "MyService", self._myservice0, "idl/MyService.idl", "IDL:SimpleService/MyService:1.0")
-
+		-- ポート追加
 		self:addPort(self._myServicePort)
 
 		return self._ReturnCode_t.RTC_OK
@@ -247,11 +284,15 @@ MyServiceProvider.new = function(manager)
 <pre>
 MyServiceConsumer.new = function(manager)
 	(省略)
+	-- サービスポート生成
 	obj._myServicePort = openrtm.CorbaPort.new("MyService")
+	-- コンシューマオブジェクト生成
 	obj._myservice0 = openrtm.CorbaConsumer.new("IDL:SimpleService/MyService:1.0")
 	(省略)
 	function obj:onInitialize()
+		-- サービスポートにコンシューマオブジェクトを登録
 		self._myServicePort:registerConsumer("myservice0", "MyService", self._myservice0, "idl/MyService.idl")
+		-- ポート追加
 		self:addPort(self._myServicePort)
 
 		return self._ReturnCode_t.RTC_OK
@@ -283,7 +324,13 @@ onInitialize関数で変数をバインドします。
 値は`_value`というキーに格納されます。
 
 <pre>
+ConfigSample.new = function(manager)
+	(省略)
+	-- コンフィギュレーションパラメータをバインドする変数
+	obj._int_param0 = {_value=0}
+	(省略)
 	function obj:onInitialize()
+		-- コンフィギュレーションパラメータを変数にバインドする
 		self._int_param0 = {_value=0}
 		(省略)
 
