@@ -97,6 +97,19 @@ BizHawkで動作可能なROMイメージを入手してください。
 * [TkShoot 1.00(NES研究室)](http://hp.vector.co.jp/authors/VA042397/nes/games.html#TKSHOOT)
 
 ## 動作確認
+### ネームサーバー起動
+事前にネームサーバーの起動が必要です。
+
+* [OpenRTM-aistを10分で始めよう！](https://www.openrtm.org/openrtm/ja/node/6026#toc3)
+
+※OpenRTM-aist 1.2以降ではRT System Editorにネームサーバー起動ボタンがあるため、手順が簡単になっています。
+
+### TkJoyStickコンポーネントの起動
+
+TkJoyStickコンポーネントを入手して、`TkJoyStickComp.exe`を実行してください。
+
+* [ダウンロード](ダウンロード)
+
 ### BizHawkの起動
 `EmuHawk.exe`をダブルクリックして実行してください。
 
