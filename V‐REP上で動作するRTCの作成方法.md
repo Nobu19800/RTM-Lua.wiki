@@ -9,13 +9,13 @@
 * http://www.coppeliarobotics.com/downloads.html
 
 ## V-REPにOpenRTM Lua版をインストール
-BizHawkをインストールしたフォルダ(`C:\Program Files\V-REP3`)にOpenRTM Lua版の各ファイルをコピーします。
+V-REPをインストールしたフォルダ(`C:\Program Files\V-REP3`)にOpenRTM Lua版の各ファイルをコピーします。
 
 以下から64bit用のOpenRTM Lua版ファイル一式(OpenRTM Lua x.y.z 64bit)をダウンロードしてください。
 
 * [ダウンロード](ダウンロード)
 
-OpenRTM Lua版からBizHawkにファイルをコピーします。
+OpenRTM Lua版からV-REPにファイルをコピーします。
 
 `openrtm-lua-x.y.z(x86)\lua\`以下のファイルを全て`C:\Program Files\V-REP3\V-REP_PRO_EDU\lua\`以下にコピーしてください。
 
