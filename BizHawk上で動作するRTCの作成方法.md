@@ -112,7 +112,7 @@ BizHawkで動作可能なROMイメージを入手してください。
 
 ![openrtmlua80](https://user-images.githubusercontent.com/6216077/37710172-2fb1a936-2d50-11e8-9c54-7d61c6ea57d0.png)
 
-`Open Script`ボタンをクリックしてファイルを開いてください。
+`Open Script`ボタンをクリックして`BizHawkSample.lua`を開いてください。
 
 ![openrtmlua100](https://user-images.githubusercontent.com/6216077/37710200-476d6538-2d50-11e8-8584-b5a318a818b3.png)
 
