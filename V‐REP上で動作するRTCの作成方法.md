@@ -96,6 +96,19 @@ V-REPの関数については以下のページが参考になります。
 USER MANUAL](http://www.coppeliarobotics.com/helpFiles/en/apiOverview.htm)
 
 ## 動作確認
+### ネームサーバー起動
+事前にネームサーバーの起動が必要です。
+
+* [OpenRTM-aistを10分で始めよう！](https://www.openrtm.org/openrtm/ja/node/6026#toc3)
+
+※OpenRTM-aist 1.2以降ではRT System Editorにネームサーバー起動ボタンがあるため、手順が簡単になっています。
+
+### TkJoyStickコンポーネントの起動
+
+TkJoyStickコンポーネントを入手して、`TkJoyStickComp.exe`を実行してください。
+
+* [ダウンロード](ダウンロード)
+
 ### ロボット配置
 `robots`->`mobile`->`Robotnik_Summit_XL140701.ttm`をドラックアンドドロップして配置します。
 ![openrtmlua380](https://user-images.githubusercontent.com/6216077/37711260-7f81a71a-2d53-11e8-8af2-60da43c26fe0.png)
