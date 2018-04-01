@@ -55,6 +55,7 @@ AviUtlやNScripter2上でもRTCを起動できますが、実用性は皆無で�
 * AviUtl
 * NScripter2
 * LÖVE
+* Celestia
 
 ##### 利用手順
 
