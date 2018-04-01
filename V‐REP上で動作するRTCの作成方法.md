@@ -17,12 +17,12 @@ V-REPをインストールしたフォルダ(`C:\Program Files\V-REP3`)にOpenRT
 
 OpenRTM Lua版からV-REPにファイルをコピーします。
 
-`openrtm-lua-x.y.z(x86)\lua\`以下のファイルを全て`C:\Program Files\V-REP3\V-REP_PRO_EDU\lua\`以下にコピーしてください。
+`openrtm-lua-x.y.z(x64)\lua\`以下のファイルを全て`C:\Program Files\V-REP3\V-REP_PRO_EDU\lua\`以下にコピーしてください。
 
 ![openrtmlua340](https://user-images.githubusercontent.com/6216077/37710309-97ec79f4-2d50-11e8-9f3c-3efd55eac308.png)
 
 
-次に`openrtm-lua-x.y.z(x86)\clibs\`以下のファイルを全て`C:\Program Files\V-REP3\V-REP_PRO_EDU\`以下にコピーしてください。
+次に`openrtm-lua-x.y.z(x64)\clibs\`以下のファイルを全て`C:\Program Files\V-REP3\V-REP_PRO_EDU\`以下にコピーしてください。
 
 
 ![openrtmlua360](https://user-images.githubusercontent.com/6216077/37710315-9af9581a-2d50-11e8-803d-560ab910f990.png)
