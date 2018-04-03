@@ -53,10 +53,11 @@ AviUtlやNScripter2上でもRTCを起動できますが、実用性は皆無で�
 * V-REP, https://www.youtube.com/watch?v=EaQ2oOxfhSY
 * BizHawk, https://www.youtube.com/watch?v=5dYfUjRzzQ8
 * Laputan Blueprints, https://www.youtube.com/watch?v=FS52TlHDKiU
-* AviUtl
-* NScripter2
+* AviUtl(実用性はなし)
+* NScripter2(実用性はなし)
 * LÖVE
-* Celestia
+* Celestia(動作不安定)
+* OpenResty
 
 ##### 利用手順
 
