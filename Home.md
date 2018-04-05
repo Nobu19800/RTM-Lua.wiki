@@ -229,7 +229,10 @@ end
 
 `isNew`関数で新規データの有無を確認できます。
 
-### サービスポート(プロバイダ)
+### サービスポート
+
+#### プロバイダ
+
 プロバイダ側のサービスポートを生成するためには、まずプロバイダのテーブルを作成します。
 
 <pre>
@@ -279,7 +282,10 @@ MyServiceProvider.new = function(manager)
 
 `self._myServicePort:registerProvider("myservice0", "MyService", self._myservice0, "../idl/MyService.idl", "IDL:SimpleService/MyService:1.0")`のように、IDLファイル名、インターフェース名を文字列で指定する必要があります。
 
-### サービスポート(コンシューマ)
+### サービスポート
+
+#### コンシューマ
+
 コンシューマ側のサービスポートを追加するには、以下のようにonInitialize関数内でポートの生成、追加を行います。
 `self._myServicePort:registerConsumer("myservice0", "MyService", self._myservice0, "../idl/MyService.idl")`のようにIDLファイル名を文字列で指定する必要があります。
 
