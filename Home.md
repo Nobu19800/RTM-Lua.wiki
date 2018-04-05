@@ -187,7 +187,6 @@ ConsoleIn.new = function(manager)
 データの出力を行う場合は、`self._d_out`に送信データを格納後、`self._outOut`のwrite関数を実行します。
 
 <pre>
-io.write("Please input number: ")
 -- 出力データ格納
 self._d_out.data = 1
 -- データ書き込み
