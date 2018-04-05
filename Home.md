@@ -184,7 +184,7 @@ ConsoleIn.new = function(manager)
 	end
 </pre>
 
-データの出力を行う場合は、`obj._d_out`に送信データを格納後、`obj._outOut`のwrite関数を実行します。
+データの出力を行う場合は、`self._d_out`に送信データを格納後、`self._outOut`のwrite関数を実行します。
 
 <pre>
 io.write("Please input number: ")
@@ -216,7 +216,7 @@ ConsoleOut.new = function(manager)
 `openrtm.OutPort.new("out",self._d_out,"::RTC::TimedLong")`のように、データ型は文字列で指定する必要があります。
 
 
-入力データを読み込む場合は、`obj._inIn`のread関数を使用します。
+入力データを読み込む場合は、`self._inIn`のread関数を使用します。
 
 
 <pre>
