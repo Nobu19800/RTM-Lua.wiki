@@ -114,7 +114,7 @@ openrtm.orgが閉鎖している場合は以下のサイトから入手してく
 
 ※OpenRTM-aist 1.2.0のRTC Builderを使う場合は[RTC作成手順](RTC作成手順)を参考にしてください。
 
-ConsoleIn.luaのサンプルを例に、RTC作成方法を説明します。
+サンプルを例に、RTC作成方法を説明します。
 
 
 
