@@ -116,6 +116,7 @@ function OnFrame()
 	lb.drawtext(32,52,string.format("FPS=%.2f",lb.getfps()))
 	lb.drawtext(32,72,string.format("OBJ=%d",lb.getobjectcount()))
 
+	mgr = openrtm.Manager
 	mgr:step()
 	local comp = mgr:getComponent("LBSample0")
 	local ec = comp:get_owned_contexts()[1]
@@ -132,6 +133,7 @@ function OnInit()
 end
 function OnReset()
 	lb.print(lb.gettime(),"Reset")
+	mgr = openrtm.Manager
 	mgr:createShutdownThread(1)
 	mgr:unload("LBSample")
 	mgr:unregisterFactory("LBSample")
