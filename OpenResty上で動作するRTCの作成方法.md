@@ -266,6 +266,8 @@ elseif command == "update" then
 	ngx.say(cjson.encode({x=x,y=y}))
 end
 
+</pre>
+
 
 クエリパラメータ`command`が`start`の場合はRTCを起動します。
 
