@@ -11,7 +11,7 @@
 ## ディレクトリ構成
 以下のサイトを参考にしてディレクトリを作成する。
 
-* (OpenRestyはどれくらいお気軽なウェブアプリ環境なのか。)[https://qiita.com/mah0x211/items/8870d7d1063f3d754076]
+* [OpenRestyはどれくらいお気軽なウェブアプリ環境なのか。](https://qiita.com/mah0x211/items/8870d7d1063f3d754076)
 
 <pre>
 rtc-server
