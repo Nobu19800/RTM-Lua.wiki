@@ -177,6 +177,6 @@ manager:init({"-o", "manager.components.preconnect:BizHawkSample0.in?port=rtcnam
 ただし、`TkJoyStick0`は別プロセスで起動しているため、`rtcname形式`による指定が必要になります。 `rtcname形式`はネームサーバーからRTCを取得する方法です。`rtcname://アドレス/RTC名.ポート名`で指定します。
 
 
-* `"-o","manager.components.preactivation:LBSample0,rtcname://localhost/TkJoyStick0"`
+* `"-o","manager.components.preactivation:BizHawkSample0,rtcname://localhost/TkJoyStick0"`
 
 起動時にアクティブ化するRTCを指定します。
