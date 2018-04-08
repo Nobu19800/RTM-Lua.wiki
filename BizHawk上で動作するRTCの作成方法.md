@@ -144,6 +144,9 @@ TkJoyStickコンポーネントを入手して、`TkJoyStickComp.exe`を実行�
 ![openrtmlua520](https://user-images.githubusercontent.com/6216077/38160923-2a4c3418-3500-11e8-91e2-67b6bac78ff9.png)
 
 `TkJoyStick0`の`pos`のOutPortを、`BizHawkSample0`の`in`のInPortにドラックアンドドロップしてください。
+
+![openrtmlua530](https://user-images.githubusercontent.com/6216077/38462572-6f52e29e-3b24-11e8-818c-b191db0eef19.png)
+
 これで通信ができるようになります。
 
 `All Activate`ボタンを押すと`TkJoyStick0`からデータが送信されるため操作ができるようになります。
