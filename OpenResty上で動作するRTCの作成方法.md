@@ -1,7 +1,7 @@
 ## 概要
 このページではWEBアプリサーバーOpenResty上で動作するRTCを作成して、以下のようにPython版サンプルコンポーネントのジョイスティックコンポーネントと接続してWEBブラウザ上でジョイスティックの位置を表示するシステムの作成を行います。
 
-* 
+* https://www.youtube.com/watch?v=_-Kw8qv_keo
 
 ## OpenRestyの入手
 以下からopenresty-1.13.6.1-win32.zipをダウンロードして適当な場所に展開してください。
