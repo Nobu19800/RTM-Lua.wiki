@@ -57,7 +57,7 @@ AviUtlやNScripter2上でもRTCを起動できますが、実用性は皆無で�
 * NScripter2(実用性はなし)
 * LÖVE
 * Celestia(動作不安定)
-* OpenResty
+* OpenResty, https://www.youtube.com/watch?v=_-Kw8qv_keo
 
 ##### 利用手順
 
