@@ -18,7 +18,7 @@
 |RTMSafety|SEC|C言語|QNX、TOPPERS、ETAS RTA-OS、OSなし|機能安全の認証対応のRTミドルウェア。使ったことない。|
 |OPRoS|ETRI|||よく知りません|
 |GostaiRTC|GOSTAI、THALES|C++||よく知りません|
-|[ReactiveRTM](https://github.com/zoetrope/ReactiveRTM)||.NET|使ったことないです。|
+|[ReactiveRTM](https://github.com/zoetrope/ReactiveRTM)||.NET|Windows？|使ったことないです。|
 
 
 ### OpenRTM Lua版の特徴
