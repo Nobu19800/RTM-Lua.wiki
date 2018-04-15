@@ -418,7 +418,7 @@ Python版のOpenRTM-aist 2.0(開発中)のインストール方法を説明し�
 まずOpenRTM-aistをインストーラーでインストールしてください。
 次に[TortoiseSVN](https://ja.osdn.net/projects/tortoisesvn/)等で以下からOpenRTM-aist Python版 2.0のソースコードを入手します。
 
-* http://svn.openrtm.org/OpenRTM-aist-Python/branches/FSM4RTC/
+* http://svn.openrtm.org/OpenRTM-aist-Python/trunk/OpenRTM-aist-Python/
 
 setup.pyの以下の部分を変更します。
 
