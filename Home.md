@@ -411,7 +411,7 @@ MITライセンス
 
 * [MoonScript](http://moonscript.org)(MITライセンス)
 * [LPeg](https://luarocks.org/modules/gvvaughan/lpeg)(MITライセンス)
-* [argparse](https://github.com/mpeterv/argparse)
+* [argparse](https://github.com/mpeterv/argparse)(MITライセンス)
 
 ## 他のRTM実装とデータポート通信する場合について
 OpenRTM-aist 1.0系付属のDataPort.idlはOiLでは読み込めないため、OpenRTM-aist 2.0付属のDataPort.idlが必要になります。
