@@ -409,6 +409,10 @@ MITライセンス
 * [LuaLogging](https://github.com/Neopallium/lualogging)(MITライセンス)
 * [LUA-RFC-4122-UUID-Generator](https://github.com/tcjennings/LUA-RFC-4122-UUID-Generator)(MITライセンス)
 
+* [MoonScript](http://moonscript.org)(MITライセンス)
+* [LPeg](https://luarocks.org/modules/gvvaughan/lpeg)(MITライセンス)
+* [argparse](https://github.com/mpeterv/argparse)
+
 ## 他のRTM実装とデータポート通信する場合について
 OpenRTM-aist 1.0系付属のDataPort.idlはOiLでは読み込めないため、OpenRTM-aist 2.0付属のDataPort.idlが必要になります。
 現状、OpenRTM-aist 1.2以前、およびOpenRTM.NETと通信する手段はありませんが、開発中のOpenRTM-aist 2.0とは通信できます。
