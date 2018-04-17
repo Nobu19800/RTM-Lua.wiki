@@ -401,13 +401,13 @@ MITライセンス
 
 ## 依存ライブラリ
 
-* [Lua-5.1](https://www.lua.org/)
-* [OiL-0.4](https://webserver2.tecgraf.puc-rio.br/~maia/oil/index.html)
-* [LuaIDL](https://github.com/LuaDist/luaidl)
-* [loop](https://github.com/LuaDist/loop)
-* [LuaSocket](https://github.com/diegonehab/luasocket)
-* [LuaLogging ](https://github.com/Neopallium/lualogging)
-* [LUA-RFC-4122-UUID-Generator](https://github.com/tcjennings/LUA-RFC-4122-UUID-Generator)
+* [Lua-5.1](https://www.lua.org/)(MITライセンス)
+* [OiL-0.4](https://webserver2.tecgraf.puc-rio.br/~maia/oil/index.html)(MITライセンス)
+* [LuaIDL](https://github.com/LuaDist/luaidl)(MITライセンス)
+* [loop](https://github.com/LuaDist/loop)(MITライセンス)
+* [LuaSocket](https://github.com/diegonehab/luasocket)(MITライセンス)
+* [LuaLogging](https://github.com/Neopallium/lualogging)(MITライセンス)
+* [LUA-RFC-4122-UUID-Generator](https://github.com/tcjennings/LUA-RFC-4122-UUID-Generator)(MITライセンス)
 
 ## 他のRTM実装とデータポート通信する場合について
 OpenRTM-aist 1.0系付属のDataPort.idlはOiLでは読み込めないため、OpenRTM-aist 2.0付属のDataPort.idlが必要になります。
