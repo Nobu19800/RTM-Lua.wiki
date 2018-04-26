@@ -212,7 +212,7 @@ OpenRestySample.new = function(manager)
 			local data = self._inIn:read()
 			self.input_data[1] = data.data[1]
 			self.input_data[2] = data.data[2]
-        end
+		end
 		return self._ReturnCode_t.RTC_OK
 	end
 </pre>
