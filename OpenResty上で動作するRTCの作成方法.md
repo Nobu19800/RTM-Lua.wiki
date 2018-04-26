@@ -82,7 +82,7 @@ http {
     #
     # initialize script
     #
-    init_by_lua_file        luahooks/init.lua;
+    #init_by_lua_file        luahooks/init.lua;
 
     #
     # public
