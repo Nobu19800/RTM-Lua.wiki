@@ -312,7 +312,7 @@ TkJoyStickコンポーネントを入手して、`TkJoyStickComp.exe`を実行�
 `rtc-server`の上のディレクトリで以下のコマンドを実行するとWEBサーバーが起動します。
 
 <pre>
-nginx.exe  -p ./rtc-server
+nginx.exe  -p ./
 </pre>
 
 ### RTCの起動
