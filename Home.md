@@ -58,7 +58,7 @@ AviUtlやNScripter2上でもRTCを起動できますが、実用性は皆無で�
 * NScripter2(スクリプトエンジン)
 * LÖVE(2Dゲームエンジン)
 * Celestia(3D天体シミュレータ)
-* OpenResty(WEBアプリサーバー), https://www.youtube.com/watch?v=_-Kw8qv_keo
+* OpenResty(WEBアプリサーバー), https://www.youtube.com/watch?v=_-Kw8qv_keo, https://www.youtube.com/watch?v=4qxKCBcIIEE
 
 ##### 利用手順
 
