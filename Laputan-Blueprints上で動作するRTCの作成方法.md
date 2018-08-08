@@ -30,7 +30,7 @@ OpenRTM Lua版からLaputan Blueprintsにファイルをコピーします。
 
 
 
-次に`openrtm-lua-x.y.z(x86)\clibs\`以下のファイルを全て`Laputan\Laputan Files\LuaModules\`以下にコピーしてください。
+次に`openrtm-lua-x.y.z(x86)\clibs\`以下のファイルを全て`Laputan\Laputan Files\`以下にコピーしてください。
 
 ![openrtmlua270](https://user-images.githubusercontent.com/6216077/37710296-8d201ff8-2d50-11e8-9e48-4c41aec1d5de.png)
 
