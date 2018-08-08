@@ -116,7 +116,8 @@ function OnFrame()
 	lb.drawtext(32,52,string.format("FPS=%.2f",lb.getfps()))
 	lb.drawtext(32,72,string.format("OBJ=%d",lb.getobjectcount()))
 
-	mgr = openrtm.Manager
+	local openrtm = require "openrtm"
+	local mgr = openrtm.Manager
 	mgr:step()
 	local comp = mgr:getComponent("LBSample0")
 	local ec = comp:get_owned_contexts()[1]
@@ -126,14 +127,15 @@ function OnInit()
 	lb.print(lb.gettime(),"Init")
 	local openrtm = require "openrtm"
 
-	mgr = openrtm.Manager
+	local mgr = openrtm.Manager
 	mgr:init({"-o","exec_cxt.periodic.type:OpenHRPExecutionContext","-o","manager.modules.load_path:LuaModules","-o","manager.components.precreate:LBSample","-o","manager.components.preconnect:LBSample0.in?port=rtcname://localhost/TkJoyStick0.pos","-o","manager.components.preactivation:LBSample0,rtcname://localhost/TkJoyStick0"})
 	mgr:activateManager()
 	mgr:runManager(true)
 end
 function OnReset()
 	lb.print(lb.gettime(),"Reset")
-	mgr = openrtm.Manager
+	local openrtm = require "openrtm"
+	local mgr = openrtm.Manager
 	mgr:createShutdownThread(1)
 	mgr:unload("LBSample")
 	mgr:unregisterFactory("LBSample")
