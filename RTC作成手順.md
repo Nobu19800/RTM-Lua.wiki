@@ -1,3 +1,8 @@
+以下のページに移動しました。
+
+* https://nobu19800.github.io/RTM-Lua/docs/
+
+
 以下の手順はOpenRTM-aist 1.2以降のOpenRTPでしか実行できません。
 OpenRTM-aist 1.2がリリースされていない場合は、[こちら](Home#rtc作成方法)の手順を参考にしてください。
 
