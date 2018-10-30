@@ -1,3 +1,8 @@
+以下のページに移動しました。
+
+* https://nobu19800.github.io/RTM-Lua/docs/
+
+
 ## Windows
 
 [ダウンロード](ダウンロード)からLuaJIT用のバイナリを入手して利用してください。
