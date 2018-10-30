@@ -1,3 +1,7 @@
+以下のページに移動しました。
+
+* https://nobu19800.github.io/RTM-Lua/docs/
+
 
 # OpenRTM Lua版
 ## 概要
