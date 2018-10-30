@@ -1,3 +1,8 @@
+以下のページに移動しました。
+
+* https://nobu19800.github.io/RTM-Lua/docs/
+
+
 ## Luaのインストール
 以下からLua for Windowsのインストーラーを入手してインストールしてください。
 
