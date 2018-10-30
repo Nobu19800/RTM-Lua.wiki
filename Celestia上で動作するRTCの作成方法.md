@@ -1,3 +1,8 @@
+以下のページに移動しました。
+
+* https://nobu19800.github.io/RTM-Lua/docs/
+
+
 ## 概要
 ## Celestiaの入手
 ## CelestiaにOpenRTM Lua版をインストール
